@@ -1,0 +1,17 @@
+200 OK  (5.59s) final=https://openminds.one/guide/
+Date: Wed, 23 Dec 2026 08:24:28 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+last-modified: Sun, 13 Dec 2026 02:35:31 GMT
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Ped7ayoq5BYEsJMByYSmd7YY8V%2FuAoXe1rC72NpZTzl%2BMuGrn6s1fQ1TIs9lcII8rRABKIAEEp6evIFScp11wzRWSP7%2FARcOdPfPJB%2BU5jU0V83hiczQ0xE2t3ThwqFO"}]}
+Cache-Control: public, max-age=300
+x-content-type-options: nosniff
+content-security-policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-cache-status: DYNAMIC
+vary: accept-encoding
+Content-Encoding: zstd
+CF-RAY: a6e5f85ca983cab0-LAX
+alt-svc: h3=":443"; ma=86400

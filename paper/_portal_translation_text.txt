@@ -1,0 +1,188 @@
+成都工业学院
+本科毕业论文（设计）外文翻译
+基于机器学习的数据驱动型隧穿氧化层钝化接触太阳电池性能分析
+英文原文
+Data-Driven Tunnel Oxide Passivated Contact Solar Cell Performance Analysis Using Machine Learning
+
+
+
+
+
+
+
+
+
+
+
+
+
+中文译文
+基于机器学习的数据驱动型隧穿氧化层钝化接触太阳电池性能分析
+作者： Jiakai Zhou、T. Jesper Jacobsson、Zhi Wang、Qian Huang、Xiaodan Zhang、Ying Zhao、Guofu Hou
+期刊信息： Advanced Materials，2024，36，2309351。DOI：10.1002/adma.202309351
+摘要
+隧穿氧化层钝化接触（TOPCon）已成为提升硅太阳电池能量转换效率的一种重要技术路线。国际光伏技术路线图预测，尽管仍面临若干挑战，TOPCon仍将成为重要技术。为梳理TOPCon电池的最新进展，本文汇总了现有文献中的器件数据集，共包括131篇论文报道的405个器件。考虑到TOPCon结构近年来受到广泛关注，这一电池数量可能显得出乎意料地少，但也反映出该领域的数据传播问题。尽管样本数量有限，电池制造工艺仍呈现出很大的多样性；本文观察到器件性能逐步提升，说明该领域尚未形成一套公认的最佳实践。本文采用统计方法和机器学习（ML）算法分析数据，对一些关于不同器件结构性能差异的普遍假设提供了进一步支持，同时也发现若干较不直观、值得后续实验研究的特征组合。本文还希望推动TOPCon领域改进数据管理与共享。
+作者单位
+- Jiakai Zhou、T. Jesper Jacobsson、Qian Huang、Xiaodan Zhang、Ying Zhao、Guofu Hou：南开大学光电子薄膜器件与技术研究所，中国天津 300350。电子邮箱：jacobsson.jesper.work@gmail.com；gfhou@nankai.edu.cn。
+- Jiakai Zhou、T. Jesper Jacobsson、Qian Huang、Xiaodan Zhang、Ying Zhao、Guofu Hou：天津市光电子薄膜器件与技术重点实验室，中国天津 300350。
+- Jiakai Zhou、T. Jesper Jacobsson、Qian Huang、Xiaodan Zhang、Ying Zhao、Guofu Hou：薄膜光电子技术教育部工程研究中心，中国天津 300350。
+- Jiakai Zhou、T. Jesper Jacobsson、Qian Huang、Xiaodan Zhang、Ying Zhao、Guofu Hou：光伏材料与太阳电池国家重点实验室，中国天津 300350。
+- Zhi Wang：天津大学微电子学院、天津市成像与感知微电子技术重点实验室，中国天津 300072。
+本文作者的ORCID标识信息可通过 https://doi.org/10.1002/adma.202309351 查阅。
+1. 引言
+过去十年，低成本、低碳太阳能利用技术迅速发展。[1] 尽管研究者考察了多种硅（Si）替代方案，包括有机光伏（OPV）和钙钛矿杂化材料，硅基太阳电池仍被认为是推动光伏产业升级的最适宜途径之一。[2] 早在1983年，M. A. Green等人就阐述了金属—绝缘体—半导体结构在硅太阳电池中的优势，为此后不同电池结构的设计奠定了重要基础。[3] 2013年，研究者提出了隧穿氧化层钝化接触（TOPCon）：在超薄氧化硅（SiOₓ）界面层上制备重掺杂多晶硅（poly-Si）薄膜，形成钝化接触。[4] 这类接触结构具有优异的表面钝化和载流子选择性，可显著提升电池效率。[5,6] poly-Si/SiOₓ接触还能够耐受高温，因而与现有行业金属化标准兼容；这有望加快效率超过25%的硅电池实现大规模生产。[7] 基于TOPCon接触的电池效率纪录不断刷新，目前纪录为26.89%，与Schmidt等人提出的28.7%技术可实现效率上限已相距不远。[8,9] 然而，效率提升速度已经放缓，这表明要突破剩余的效率瓶颈，需要新的思路和更深入的分析。
+图1a展示了不同类型TOPCon太阳电池的结构。在TOPCon结构中，硅基底上依次叠置1–3 nm厚的界面氧化层和重掺杂poly-Si层。其制备主要包括四个步骤：形成界面氧化层、沉积非晶硅（a-Si）/poly-Si层、在惰性环境中于700–1050 °C高温退火，以及进行氢化处理，以钝化poly-Si层内的缺陷和SiOₓ附近的界面缺陷。[10,11] 每个步骤都可采用多种方法，且各自具有一系列可调参数；研究者已开展大量工作以寻找最佳工艺路线组合。[8,12,13] 除TOPCon结构相关因素外，器件性能还取决于晶体硅基底、器件架构和电池制备工艺等因素。这些因素共同形成庞大而复杂的参数空间，增加了确定最优参数的难度。[14,15]
+
+图1图注：TOPCon电池性能的发展。（a）不同TOPCon太阳电池结构示意图。相应结构取自文献[29,32,33]。钝化接触由重掺杂poly-Si层和超薄SiOₓ界面层构成。还需指出，其他结构也已存在，例如可制备双面器件，以充分利用反射光和散射光。[34] 然而，这类策略目前尚未得到充分开发，相关数据不足，因此不在本研究范围内。（b）高效硅太阳电池的发展概念图。持续的技术创新使效率每年约提高0.5–0.6个百分点（绝对值）。Al-BSF指铝背表面场。（c）标准测试条件下转换效率的边际直方图；采用密度颜色映射显示数据点的分布密度。（d）性能参数开路电压（VOC）、短路电流密度（JSC）和填充因子（FF）随电池效率的变化。
+TOPCon沉积工艺尚未形成统一的标准流程。近年来，光伏领域的研究人员日益认识到，机器学习（ML）在高通量计算和复杂多维物理化学参数空间探索方面发展迅速、潜力巨大。ML已推动钙钛矿太阳电池、有机太阳电池、叠层器件等方向的研究，但在TOPCon电池中仍未得到应用。[16–18] 本研究对TOPCon电池文献进行了全面评估，以识别效果较好的工艺，并确定仍需投入额外研究的方向。我们筛选出131篇包含TOPCon电池原始器件数据的论文，并从中提取了405个独立器件的数据。多数论文只报告性能最佳的冠军电池，因此每篇论文可用数据有限。许多论文研究的是双面钝化样品，没有完整器件数据，因此未纳入本分析。尽管受数据量较少的限制，我们仍探索了ML在多大程度上能够为后续优化提供有价值的信息。鉴于目前对TOPCon电池的关注度持续提高，可以预期数据集会不断扩充，从而提升分析的可靠性和准确性。
+对于每个器件，我们收集了基底和TOPCon核心结构相关数据，包括器件结构、基底信息、界面钝化层制备、掺杂层制备、氢化方法以及器件性能参数；每个类别还包含若干子类别。TOPCon电池制备流程复杂且存在不确定性，因此其当前良率低于传统钝化发射极和背面电池（PERC）及异质结（HJT）器件。[19,20] 因而，电池间和批次间的波动可能较大，这给TOPCon太阳电池的开发带来挑战。[21–23] 不同实验室之间也存在差异，因此在某一实验室中看似重要的因素，在另一实验室中未必同样重要。两个典型例子是poly-Si层受温度驱动的结晶动力学（即设定温度与实际温度之间的差异），以及超薄界面氧化层的测量。[24–26] 这类差异常被归因于未被识别、研究、认知或披露的特征，而这些特征可能对结果产生影响。本文汇总器件数据，在一定程度上能够缓解这一问题。我们采用统计方法和多种ML算法分析收集到的数据，旨在确定不同材料选择的重要性、揭示影响器件性能的关键变量，并寻找进一步提升性能的策略。本研究将为学术界和产业界提供实例，展示现存问题及其解决方向。[27]
+2. 结果与讨论
+2.1 文献回顾与分析
+图1b展示了硅太阳电池的发展历程，说明效率提升是通过一系列渐进式技术进步实现的。目前，PERC器件的发展已趋缓。[11] 金属/半导体界面的复合是该技术路线的致命缺陷，阻碍了其进一步发展。[4] 更高效率的进步转而依赖新型钝化接触概念的引入，例如有望超越传统PERC太阳电池的TOPCon结构。[11] 过去四年中，通过采用正背面接触或交指式背接触（IBC）设计，并结合多种掺杂基底，在采用poly-Si结的小面积电池上已实现超过26%的效率。[28–30] 无论从与现有生产线的兼容性，还是从理论效率上限来看，TOPCon器件相较于硅异质结（SHJ）和无掺杂非对称异质接触（DASH）等结构均具有竞争优势，因此近年来受到更多关注。[31]
+图1c通过绘制所有器件的转换效率与发表时间的关系，展示了TOPCon太阳电池的发展。这既反映了性能预期的提升，也展示了性能分布的变化范围。如图1d所示，还可根据器件效率考察开路电压（VOC）、短路电流密度（JSC）和填充因子（FF）的趋势及波动。当前最先进电池的JSC明显高于普通电池。显然，TOPCon电池尚未形成统一的效率提升标准；这或许能揭示其进一步优化的方向。因此，优化JSC似乎是实现先进TOPCon电池的关键。
+借助TOPCon数据集，可以方便地按不同硅片类型对器件数据进行分类。为便于查阅，数据来源的DOI信息也一并收录。经过仔细筛选，本研究分析的特征包括：电池类型（CT）、PN结位置（PN）、交指式背接触结构（IBC）、双面TOPCon结构（DS）、晶体硅厚度（CSIT）、晶体硅电阻率（CSIR）、晶体硅晶向（CSIO）、晶体硅生长方法（CSIG）、界面钝化层材料（IPLM）、界面钝化层制备方法（IPLP）、界面钝化层厚度（IPLT）、掺杂层沉积方法（DOPD）、掺杂层厚度（DOPT）、掺杂层掺杂方法（DOPM）、掺杂层额外掺杂（DOPA）、退火温度（AT）和氢化方法（HM）（表1）。M. A. Green等人整理的认证TOPCon电池纪录似乎遵循S形逻辑增长曲线。[35] 据此，我们拟合了D. Yan等人收集的现有工业级（大面积）TOPCon太阳电池数据，并尝试解释其变化规律（详见支持信息注释S1）。[36] 无论电池类型如何，大面积TOPCon太阳电池的效率演化均呈现典型的逻辑曲线（图S1，支持信息），这是新技术引入的典型特征。如果当前进步速度得以维持，似乎会在未来几年内触及限制。钝化接触技术这一新概念是突破发展瓶颈的关键，其成熟应用将为TOPCon电池的发展注入新的活力。[37,38]
+表1. 提取特征的详细信息
+特征类别	特征（缩写）	参数范围/类别数
+结构定义	电池类型（CT）	3类
+	PN结位置（PN）	2类
+	IBC结构（IBC）	2类
+	双面TOPCon结构（DS）	2类
+基底	晶体硅厚度（CSIT）	145–400 μm
+	晶体硅电阻率（CSIR）	0.5–80 Ω·cm
+	晶体硅晶向（CSIO）	3类
+	晶体硅生长方法（CSIG）	3类
+超薄界面层	界面钝化层材料（IPLM）	5类
+	界面钝化层制备方法（IPLP）	12类
+	界面钝化层厚度（IPLT）	0–2.2 nm
+重掺杂poly-Si	掺杂层沉积方法（DOPD）	5类
+	掺杂层厚度（DOPT）	6–450 nm
+	掺杂层掺杂方法（DOPM）	6类
+	掺杂层额外掺杂（DOPA）	5类
+	退火温度（AT）	580–1050 °C
+优化工艺	氢化方法（HM）	5类
+电池指标	开路电压（VOC）	425.7–741 mV
+	短路电流密度（JSC）	28–43.3 mA cm⁻²
+	填充因子（FF）	38–84.52%
+	光电转换效率（Eff）	6.52–26.1%
+
+注：对于分类变量，参数空间表示特征类别数；对于数值变量，表示其变化范围。
+2.2 数据分布与相关性分析
+器件性能并不存在单一的关键指标，而是由多个各有优缺点的指标共同表征。图2展示了分布估计，即各个数值特征对电池性能的影响。为便于直观观察，颜色越深表示数据分布越集中。不出所料，所选特征对器件平均效率有显著影响。多数先进器件采用厚度约为300 μm的晶体硅基底（CSIT）（图2a），这似乎是适宜的基底厚度。晶体硅电阻率（CSIR）和退火温度（AT）的观察结果基本符合普遍认识（图2b、c）：CSIR约为1 Ω·cm、AT约为900 °C最为常见，也属于较合理的选择。掺杂层厚度（DOPT）的分布更分散（图2d），高效电池并不局限于某一特定厚度区间，不过厚度过大似乎会产生负面影响。这源于poly-Si层的多功能性，包括形成接触、阻挡杂质向内扩散、场效应、吸杂以及吸收光线等作用。[25] 对于界面钝化层厚度（IPLT），观察结果有些出乎意料（图2e）。尽管通常认为约1.5 nm为理想厚度，我们发现较厚的IPLT与效率提升相关。这可能是因为对结构进行内部优化后，既增强了表面钝化，又能保证载流子隧穿。
+
+图2图注：TOPCon太阳电池转换效率随数值变量的变化。（a）CSIT；（b）CSIR；（c）AT；（d）DOPT；（e）IPLT。采用密度颜色映射显示数据点的分布密度。
+汇总数据还可用于直观比较分类参数（图3）。考察电池类型（CT）（图3a）可发现，n型和p型电池的平均性能没有显著差异。历史上更偏好n型TOPCon，但数据表明n型与p型电池之间的竞争远未有定论。就电池结构而言（图3b–d），传统选择——PN结位于正面（PN=Front）、无IBC结构（IBC=No）且非双面TOPCon结构（DS=No）——表现更好；其他新型结构虽然各有优势，但似乎仍需进一步发展。对于晶体硅基底，(100)晶向（CSIO）具有明显优势（图3e）。就晶体硅生长方法（CSIG）而言，区熔法（FZ）表现较好（图3f），但成本限制了其应用范围。掺杂层额外掺杂（DOPA）的一项技术吸引力在于可以调节带隙。其挑战是在不牺牲电学和钝化性能的前提下改善光学响应，从而提升最终效率（图3g）。对于掺杂层沉积方法（DOPD），等离子体增强化学气相沉积（PECVD）和低压化学气相沉积（LPCVD）一直是学术界和产业界争论的选择，两种技术路线同步发展（图3h）。掺杂层掺杂方法（DOPM）的选择更加多样，目前没有一种方法明显优于其他方法（图3i）。与氧化层相关的参数也是影响器件性能的关键因素。硝酸（HNO₃）处理和热处理仍是界面钝化层制备方法（IPLP）中最常用的方法，代表当前先进水平；但N₂O等其他新方法也值得关注（图3j）。就界面钝化层材料而言，目前尚无材料超越SiOₓ（图3k）。多数器件采用富氢层作为氢化方法（HM）（图3l）。其他新兴方法尚未取代它们，但可作为有价值的补充；后续研究可以探索不同方法叠加使用的效果。
+作为参考，数据集中性能最佳的电池采用以下参数：CT=p，PN=rear，IBC=Yes，DS=No，CSIT=300 μm，CSIR=1.3 Ω·cm，CSIO未注明，CSIG=FZ，IPLM=SiOₓ，IPLP=热处理，IPLT=2.2 nm，DOPD=LPCVD，DOPT=225 nm，DOPM=离子注入，DOPA=No，AT=900 °C，HM=富氢层。[28] 单独考察每项参数，可以合理推测仍有机会制备出性能更好的电池。这类分析有助于避免主观臆断，并基于真实数据作出较准确的判断。不过，这种方法虽然能够分析并揭示单个变量对器件的影响，却无法捕捉变量之间的相互依赖关系。为分析这类相互依赖和非线性关系，本文进一步开展了更全面的分析。
+图4的桑基图展示了特征空间的多样性，以及研究工作集中于少数已测试工艺的情况。该图凸显了TOPCon太阳电池制备过程中信息组合的复杂性和多样性，并说明不同特征选择如何聚集成组。图中清楚呈现了主导且完整的技术路线，也展现了TOPCon领域历来偏好的方案。尽管工艺选择很多，仍可观察到一些标准化的配方/结构。这也暗示，即使只考虑已经测试过的工艺，参数空间中仍存在大量尚未探索、可能实现高性能的组合。我们将图3中各选项的平均值作为标准，尝试为每项特征都选出“最优”参数，从而寻找“冠军电池”，结果发现文献中尚未报告过符合这一组合的电池。这清楚说明，面对众多可选工艺路线，TOPCon电池仍需进一步研究和开发。我们还考察了文献中的一些最佳电池参数组合，并排除若干常规选项；结果表明，CSIG=FZ与较高IPLT的组合可能尤其值得探索，特别是与适当的DOPA和HM优化结合时。
+图5采用相关性热图分析数值特征与因变量VOC、JSC、FF和效率之间的关系。颜色越深、方格越大，表示相关性越强。不出所料，转换效率与VOC、JSC和FF均呈强相关。VOC与FF也呈强相关，这符合预期，因为在理想二极管情况下，FF完全由VOC决定。JSC虽然也高度相关，但与VOC和FF的相关性较弱。这凸显了同时提升VOC和JSC的策略的重要性；不能假定提升其中一项的措施也会提升另一项。例如，在poly-Si薄膜中原位引入氧，可同时提高VOC和JSC，但会略微牺牲FF。[13] 为理解各特征对光伏参数的贡献，本文分别对数值变量和分类变量进行分组，并绘制相关性热图（图5）和数据分布图（图S2，支持信息）。需要注意的是，数值特征与I–V参数之间的相关性基于全部数据，不能直接用于评估这些特征的重要性。例如，CSIT和IPLT在此处较显著，是因为它们对器件性能的影响相对单调；与之相对，CSIR、DOPT和AT的最优范围较分散，因此相关性不显著，这与图2一致。
+尽管上述基于现有数据的分析和判断在理论上合理，但对于快速发展的领域，历史数据可能产生误导。因此，应将这些结果视为指示性结论，并在评估时结合已有领域知识。一个例子是IBC结构的引入：此时PN结和金属电极均位于电池背面，正面因而不再受金属电极遮蔽，有利于提高JSC。同时，背面可采用较宽的金属栅线以降低串联电阻Rs，从而提高FF。此外，前表面场的钝化也能带来一定的VOC增益。综合这三方面，采用IBC结构的TOPCon电池在潜在效率方面优于其他结构。然而，这一点并未反映在数据中，这可能是因为IBC工艺复杂，限制了其普及；要使其更好地适用于TOPCon电池，还需要进一步发展。
+
+图3图注：各类别变量相对于转换效率的箱线图。（a）CT；（b）PN；（c）IBC；（d）DS；（e）CSIO；（f）CSIG；（g）DOPA；（h）DOPD；（i）DOPM；（j）IPLP；（k）IPLM；（l）HM。n-mc-Si表示n型多晶硅基电池，CZ表示直拉法，FZ表示区熔法，PECVD表示等离子体增强化学气相沉积，LPCVD表示低压化学气相沉积，HWCVD表示热丝辅助化学气相沉积，ALD表示原子层沉积，RPHP表示远程等离子体氢钝化，FGA表示成形气体退火。箱线图的x轴中，“-”表示文献中没有对此数据作出相关说明。
+各种因素之间的强相关性意味着，研发过程中往往需要同时调整多个特征。通过关联分析等技术，可以识别看似无关的参数之间的联系，并以关联规则或频繁项集的形式表示。[39,40] 我们使用Apriori算法分两个阶段挖掘关联规则中的频繁项集：候选集生成和向下封闭性检测。我们将器件分为三类：效率低于20%、介于20%和22%之间，以及高于22%的器件，分别定义为低效、中效和高效电池。结果汇总于支持信息中的表S1。以下是一个关联规则及其描述示例：(PN_Front, CSIG_CZ, DOPD_LPCVD, IPLP_thermal)→(Efficiency(>22))，即X→Y。X表示规则的左项，Y表示规则的右项。此处，X为(PN_Front, CSIG_CZ, DOPD_LPCVD, IPLP_thermal)，Y为(Efficiency(>22))。该规则的三个关键值为支持度，即P(X,Y)=0.129；置信度，即P(Y|X)=0.712；以及提升度，即P(Y|X)/P(Y)=1.591。这条规则的含义是：当PN=Front、CSIG=CZ、DOPD=LPCVD且IPLP=thermal时，效率大于22%的概率为71.2%，而效率大于22%的概率是一般情况下的1.591倍。我们总共挖掘出60条与高效TOPCon电池相关的关联规则，可为未来实验研究提供启发。目前，这些规则的提升度受到数据集规模的限制；随着数据集扩充，提升度有望增加。通过关联规则挖掘识别对高效电池成功贡献最大的特征，可以刻画高效电池的特征。由此揭示的因素间潜在关系，可用于指导进一步的实验探索。
+
+图4图注：展示特征分布的桑基图。向右延伸的分支宽度对应于数据流的大小。
+
+图5图注：器件性能与影响因素之间的关系。电池性能因变量之间的相关性热图，以及这些变量与独立数值变量之间的关系。正、负相关用不同颜色表示；方块的大小和“*”的数量表示相关强度。
+2.3 使用不同机器学习算法进行性能预测
+我们使用不同算法对性能进行建模。为降低数据集中的噪声，剔除了性能较低的数据（<20%），使算法不会过拟合，也不会基于这些噪声生成预测。此外，删除性能较差的器件后，算法将集中于能够带来性能提升的特征值。[41,42] 模型构建指南见支持信息中的图S3。我们使用Lasso回归（Lasso）、随机森林（RF）和神经网络（NN）对数据进行拟合。我们还尝试了采用堆叠集成方法的模型融合方案（Stacking），其基本思路是融合多个模型的结果以提高预测准确率。[43] 不过，Stacking模型主要继承了RF的特性，因此不再进一步讨论。预测值与实测值的对比图见图6a–c（VOC、JSC和FF的对比见支持信息中的图S4）。其他拟合指标列于支持信息中的表S2。RF算法的拟合效果最佳；尽管其预测能力未达到理想水平，对效率预测的平均绝对误差为≈0.5个百分点，但作为初步探索工具已足够，可用于估计不同特征排列组合下电池可能达到的性能。这一点很有价值，因为实验中仅测试了少数可能的组合。[44–46] 实际上，如图4的桑基图所示，大多数实验只是在沿袭他人的做法。我们预计，随着数据量增加，这种方法的预测能力也会提高。
+
+图6图注：用于预测TOPCon电池性能的不同模型。（a–c）使用不同模型（Lasso、RF和NN）得到的效率预测结果可视化。图中显示测试集中的所有器件，横轴表示特定器件参数的实际值，纵轴表示模型训练得到的该参数预测值。理想情况下，数据点应落在完美的对角线（虚线）上。红线表示数据点的线性拟合；深粉色和浅粉色区域分别表示95%置信带和95%预测带。
+2.4 特征重要性分析
+基于随机森林模型，我们估算了特征重要性，这在一定程度上有助于筛选特征，从而提高模型的稳健性。[47] 电池优化往往受单一光伏参数瓶颈的限制。例如，对于一项会导致电池VOC偏低的工艺，了解应从哪些特征着手调整、从而最有可能实现突破，将很有价值。从RF模型中提取特征重要性，可以视作从生成的多棵决策树中选出最优特征。[48] 我们基于RF模型研究了各个特征的重要性（图7）。数值越大，特征重要性越高；但数值较低并不一定意味着性能与该特征无关，因为多个相关因素可能编码相同的信息。我们对预测效率、VOC、JSC和FF的模型分别量化了特征重要性，并对特征排序，以直观展示其重要程度。对于器件效率，特征重要性从高到低依次为CSIR、CSIT、DOPT、AT、IPLT、DOPD、IPLP、HM、DOPM、CSIG、DOPA、PN、CSIO、IBC、CT、DS、IPLM。这与图2和图3中的简单分析相当一致。通过这一分析，我们得到了影响效率以及其他I–V参数（VOC、JSC、FF）的因素排序；该结果具有实用价值，有助于缩小所制备电池的性能差距。
+特征重要性能够识别对最终模型影响较大的特征，但无法说明这些特征如何关联到最终预测结果。Shapley加性解释（SHAP）是一种可解释人工智能框架，最初源自合作博弈论，可用于揭示决策过程，并量化特征与结果之间的相关性。对RF模型进行SHAP分析后，可依据SHAP值获得特征重要性从高到低的排序（图8）。由于计算原理不同，基于SHAP值的特征重要性可能与基于RF的结果不同；但在本研究中，两种方法的结果大体一致。本研究采用了17个与TOPCon结构直接相关的特征。未来研究可以使用更多、更少或其他特征，这可能同时影响模型的性能与复杂度。[49,50]
+
+图7图注：基于RF模型的特征重要性，描述不同特征与TOPCon太阳电池光伏性能之间的关系。（a）VOC；（b）JSC；（c）FF；（d）效率。数值越大，特征重要性越高。
+2.5 通过决策树分析建立启发式规则
+为确定影响高效电池的特征和条件，并在可行的情况下建立启发式规则，我们进行了决策树分析。[51] 这可以看作一种特征选择：它将模型复杂度降低到某种结构，从而可能揭示具有方向性的优化决策过程。[52,53] 图9展示了为提高TOPCon电池性能而建立的决策树。各步骤的阈值显示在方框中，颜色越深表示搜索结果越好。例如，从效率决策树可见，当CSIR≤1.45 Ω·cm且CSIT>270 μm时，电池平均效率最高，为25.737%。此外，当CSIR处于区间(1.45–7.75] Ω·cm时，电池平均效率仅为21.906%。在实践中，了解中等效率对应的标准并无助益，因为通常需要掌握应遵循的指南或启发式规则，以实现高性能或避免低性能。经过剪枝（泛化过程）后，原本复杂的参数设置被简化为子树。[54–56] 通过这种方式，我们对特征重要性分析所揭示的关键因素要求进行了量化和明确界定，可直接用作实验优化的理论指南。
+
+图8图注：SHAP值展示不同特征对TOPCon太阳电池光伏性能的影响。SHAP值的绝对值越大，该特征对模型输出的影响越大。纵轴表示不同特征；颜色表示各特征取值由低到高的变化，其中低值为蓝色，高值为红色。
+3. 结论与未来展望
+本研究提供了两项可促进TOPCon太阳电池技术实验研究与评估的成果：1）汇编了一个包含来自131篇论文的405个器件的数据集；2）基于该数据集，总结出一系列有关电池性能的规则和优化启发式方法。高性能TOPCon太阳电池加速设计的总体工作流程见图10。数据匮乏仍是限制充分发挥ML潜力的因素，但本项目收集的数据仍提供了有价值的信息和新的认识，例如关键特征的重要性排序，以及高效率电池的“秘诀”。基于经验的主观判断和定量数值判据验证了这一方法的可靠性。与试错法相比，这种数据驱动的方法有望加快实验进程。然而，作为一种数据驱动的方法，ML的准确性直接受到数据量与数据质量的影响。目前仍缺乏足以支持准确预测的数据，因此，加快材料数据库建设对未来ML的发展至关重要。我们倡议在文献中详细描述电池制备过程，而非仅仅说明获得了更好的结果；同时希望本项目能够推动TOPCon研究群体改进数据管理，并形成数据共享的文化。
+本研究的意义在于率先探索将ML与TOPCon太阳电池相结合，可为后续实验研究提供启发。本工作基于当前由历史数据构成的数据集，为应用统计方法评估TOPCon性能提供了一个可行实例，并为后续数据挖掘项目提供参考。
+持续开展数据汇集与传播，将对基于ML的方法的持续发展至关重要。这些方法能够得出其他方法无法获得的一些结论和启发式规则，但其最终价值取决于分析结果能否在实验室得到验证，并最终应用于生产线。未来，我们计划将更多文献数据纳入数据集，从而利用ML及其他人工智能技术得出更加可靠、详尽的结论。在后续研究中，我们将聚焦TOPCon结构本身，以双面对称钝化样品为研究对象分析钝化性能，在增加样本数量的同时减少特征维度，以期提高模型的准确性和可靠性。ML所提供的指导有望简化原有的“试错”研究方法，大幅缩短研究周期，加快原有电池的优化进程及新产品的测试周期，并推动该领域发展。我们希望所构建的数据集能够为同行提供参考，也希望本工作能够起到抛砖引玉的作用，引导大家共享和交流各自汇集的数据，实现共同发展。
+4. 实验部分
+数据收集与格式化： 本研究使用与TOPCon太阳电池相关的检索词，在Web of Science中检索截至2022年11月底的文献，并人工逐一查阅检索到的论文。共从131篇论文中收集了400余个器件的性能数据。这些数据应已涵盖大多数被认为具有足够重要性、值得在科学文献中详细描述的器件。[57,58] 所采用的数据提取方案包含17个属性，涉及元数据、工艺数据和性能数据。表1列出了所提取特征的详细信息，这些特征分为分类变量和数值变量。工艺参数包括CT、PN、IBC、DS、CSIT、CSIR、CSIO、CSIG、IPLM、IPLP、IPLT、DOPD、DOPT、DOPM、DOPA、AT和HM。其中12个为分类变量，5个为数值变量。这些参数对电池性能至关重要，且大多数论文均有报告。电极和栅线等其他重要参数由于很少被详细描述，因此未纳入分析。由于电池数量有限，难以针对不同类别有意义地提取更详细的工艺参数，因此将汇总的工艺数据限定为分类参数。[59] 在性能指标方面，收集了标准I–V指标，即开路电压（VOC）、短路电流密度（JSC）、填充因子（FF）和器件效率（Eff）。输入特征与光伏性能的详细信息列于表S3（支持信息）。
+尽管数据存在一些缺漏，但大多数器件均有所选特征的数据。为确保数据可用性，已对数据进行筛查、清理和格式化，以保证一致性。数据已在GitHub（https://github.com/zhou4256/TOPCon.git）上公开，欢迎读者参与贡献、拓展项目范围。未来还将对其进行更新和优化。
+机器学习设置： 在数据清理过程中，删除了缺少I–V特性数据的样本，共3个。筛除了效率低于20%的样本，以提高分析的可靠性（表S4，支持信息）。数值型自变量的缺失值以平均值替代。由于大多数电池都存在不同程度的数据缺失，因此删除缺失数据样本并不可行。分类变量的缺失值则被归入单独类别。数值变量被标准化为均值为0、方差为1，分类变量则进行独热编码。[60,61] 布尔型类别被视为简单的分类变量，即二元变量。
+
+图9图注：用于搜索TOPCon太阳电池最优光伏参数的决策树模型。各步骤的阈值显示在方框中，填充颜色越深表示搜索结果越好。Num和MSE分别表示某一类别中的电池数量和均方误差。
+
+图10图注：借助ML改进原有研究流程。该示意图展示了传统研究周期，以及在当前数据量有限的情况下ML建模如何加速这一周期。未来，随着数据库的建立、扩充以及可获取性的提高，构建新型快速ML模型的机会也将相应增加。
+数据集被划分为训练集和测试集，其中训练集占75%。数据分析基于Python 3.9，使用Jupyter notebooks和scikit-learn进行。测试了多种ML算法，包括Lasso回归（Lasso）、随机森林（RF）、神经网络（NN）以及一种堆叠集成方法（Stacking）。关于这些方法的更多详细信息见支持信息中的说明S2。[62,63] 以均方根误差（RMSE）为评价准则，通过五折交叉验证和网格搜索对模型进行超参数调优。[64] 随后使用最优参数拟合模型，并用于预测测试集（详见支持信息中的说明S3）。分析代码以Jupyter notebooks的形式提供于本项目GitHub页面。
+支持信息
+支持信息可从Wiley Online Library获取，亦可向作者索取。
+致谢
+本工作得到国家自然科学基金（项目编号：62074084和62274098）及天津市自然科学基金（项目编号：22JCYBJC01300）的资助。T. Jesper Jacobsson感谢中国科学技术部通过国家重点研发计划（项目编号：2021YFF0500501）给予的资助，以及天津市应用基础研究项目（项目编号：22JCYBJC01530）的资助。
+利益冲突
+作者声明不存在利益冲突。
+数据可用性声明
+支持本研究结论的数据可在提出合理请求后向通讯作者获取。
+关键词
+加速设计；机器学习；太阳电池；TOPCon
+收稿日期：2023年9月11日
+修订日期：2023年12月21日
+在线发表日期：2024年1月9日
+参考文献
+[1] M. A. Green, Y. Hishikawa, W. Warta, E. D. Dunlop, D. H. Levi, J. Hohl- Ebinger, A. W. H. Ho-Baillie, Prog. Photovoltaics 2017, 25, 668.
+[2] N. Majeed, M. Saladina, M. Krompiec, S. Greedy, C. Deibel, R. C. I. Mackenzie, Adv. Funct. Mater.2020, 30, 1907259.
+[3] M. A. Green, A. W. Blakers, Sol. Cells1983, 8, 3.
+[4] F. Feldmann, M. Bivour, C. Reichel, M. Hermle, S. W. Glunz, Sol. En ergy Mater. Sol. Cells 2014, 120, 270.
+[5] A. Richter, R. Müller, J. Benick, F. Feldmann, B. Steinhauser, C. Reichel, A. Fell, M. Bivour, M. Hermle, S. W. Glunz, Nat. Energy 2021, 6, 429.
+[6] C. Battaglia, A. Cuevas, S. DeWolf, EnergyEnviron. Sci. 2016, 9, 1552.
+[7] M. A. Fazal, S. Rubaiee, Sol. Energy 2023, 258, 203.
+[8] J. Schmidt, R. Peibst, R. Brendel, Sol. Energy Mater. Sol. Cells 2018, 187, 39.
+[9] JinKO Solar, https://www.jinkosolar.com/en/site/newsdetail/2058 (accessed:November 2023).
+[10] J. Zhou, Q. Huang, Y. Ding, G. Hou, Y. Zhao, Nano Energy 2022, 92, 106712.
+[11] M. Hermle, F. Feldmann, M. Bivour, J. C. Goldschmidt, S. W. Glunz, Appl. Phys. Rev.2020, 7, 021305.
+[12] D. P. Pham, S. Lee, M. Q. Khokhar, S. Chowdhury, H. Park, Y. Kim, E.-C. Cho, J. Yi, Chem. Eng. J.2021, 423, 130239.
+[13] J. Zhou, X. Su, Q. Huang, Y. Zeng, D. Ma, W. Liu, B. Yan, J. Ye, J. Yang, X. Zhang, H. Jin, Y. Zhao, G. Hou, Nano Energy 2022, 98, 107319.
+[14] S. W. Glunz, B. Steinhauser, J. I. Polzin, C. Luderer, B. Grubel, T. Niewelt, A. M. O. M. Okasha, M. Bories, H. Nagel, K. Krieg, F. Feldmann1, A. Richter, M. Bivour, M. Hermle, Prog. Photovoltaics 2021, 31, 341.
+[15] Institut für Solarenergieforschung in Hameln (ISFH) https://isfh.de/en/forschung/photovoltaik/arbeitsgruppen/ emergentezelltechnologien/(accessed:June 2020).
+[16] C. Chen, A. Maqsood, T. J. Jacobsson, J. Alloys Compd.2023, 960, 170824.
+[17] A. Irfan, M. Hussien, M. Y. Mehboob, A. Ahmad, M. R. S. A. Janjua, Energy Technol. 2022, 10, 2101096.
+[18] H. Park, A. Morisset, M. Kim, H.-S. Lee, A. Hessler-Wyser, F.-J. Haug, C. Ballif, Energy AI 2023, 14, 100299.
+[19] L. Wang, Y. Tang, S. Zhang, F. Wang, J. Wang, Sol. Energy 2022, 238, 258.
+[20] D. K. Ghosh, S. Bose, G. Das, S. Acharyya, A. Nandi, S. Mukhopadhyay, A. Sengupta, Surf. Interfaces 2022, 30, 101917.
+[21] H. Shanahan, N. Hoebelheinrich, A. Whyte, Patterns 2021, 2, 100324.
+[22] A. Nieva De La Hidalga, J. Goodall, C. Anyika, B. Matthews, C. R. A. Catlow, Catal. Commun.2022, 162, 106384.
+[23] B. Kaﬂe, B. S. Goraya, S. Mack, F. Feldmann, S. Nold, J. Rentsch, Sol. Energy Mater. Sol. Cells 2021, 227, 111100.
+[24] H. Park, H. Park, S. J. Park, S. Bae, H. Kim, J. W. Yang, J. Y. Hyun, C. H. Lee, S. H. Shin, Y. Kang, H.-S. Lee, D. Kim, Sol. Energy Mater. Sol. Cells 2019, 189, 21.
+[25] H. Park, S. Bae, S. J. Park, J. Y. Hyun, C. H. Lee, D. Choi, D. Kang, H. Han, Y. Kang, H.-S. Lee, D. Kim, RSC Adv.2019, 9, 23261.
+[26] H. Park, J. Kim, D. Choi, S.-W. Lee, D. Kang, H.-S. Lee, D. Kim, M. Kim, Y. Kang, Prog. Photovoltaics 2023, 31, 461.
+[27] T. J. Jacobsson, A. Hultqvist, A. García-Fernández, A. Anand, A. Al- Ashouri, A. Hagfeldt, A. Crovetto, A. Abate, A. G. Ricciardulli, A. Vijayan, A. Kulkarni, A. Y. Anderson, B. P. Darwich, B. Yang, B. L. Coles, C. A. R. Perini, C. Rehermann, D. Ramirez, D. Fairen-Jimenez, D. Di Girolamo, D. Jia, E. Avila, E. J. Juarez-Perez, F. Baumann, F. Mathies, G. S. A. González, G. Boschloo, G. Nasti, G. Paramasivam, G. Martínez-Denegri, etal., Nat. Energy 2022, 7, 107.
+[28] F. Haase, C. Hollemann, S. Schäfer, A. Merkle, M. Rienäcker, J. Krügener, R. Brendel, R. Peibst, Sol. EnergyMater. Sol. Cells 2018, 186, 184.
+[29] A. Richter, J. Benick, R. Müller, F. Feldmann, C. Reichel, M. Hermle, S. W. Glunz, Prog. Photovoltaics 2018, 26, 579.
+[30] S. Mack, D. Herrmann, M. Lenes, M. Renes, A. Wolf, Sol. RRL 2021, 5, 2100152.
+[31] K.-W. A. Chee, B. K. Ghosh, I. Saad, Y. Hong, Q. H. Xia, P. Gao, J. Ye, Z. J. Ding, Nano Energy 2022, 95, 106899.
+[32] G. Yang, Y. Zhang, P. Procel, A. Weeber, O. Isabella, M. Zeman, Energy Procedia 2017, 124, 392.
+[33] J. Schube, L. Tutsch, T. Fellmeth, F. Feldmann, M. Weil, A. Harter, J.-I. Polzin, M. Bivour, R. Keding, S. W. Glunz, Sol. EnergyMater. Sol. Cells 2020, 216, 110711.
+[34] Y. Zhang, M. Kim, L. Wang, P. Verlinden, B. Hallam, Environ. Sci. 2021, 14, 5587.
+[35] M. A. Green, E. D. Dunlop, G. Siefer, M. Yoshita, N. Kopidakis, K. Bothe, X. Hao, Prog. Photovoltaics 2023, 31, 3.
+[36] D. Yan, A. Cuevas, J. I. Michel, C. Zhang, Y. Wan, X. Zhang, J. Bullock, Joule 2021, 5, 811.
+[37] D. Kucharavy, R. DeGuio, Procedia Eng 2015, 131, 280.
+[38] Y. Sawada, Y. Takeuchi, Y. Dong, Appl. Math. Lett.2023, 138, 108514.
+[39] M. Shaheen, M. Shahbaz, Sci. Rep.2017, 7, 46108.
+[40] S. Chakraborty, A. Martin, Z. Guan, C. B. Begg, R. Shen, Nat. Com mun.2021, 12, 46108.
+[41] A. D. Sendek, B. Ransom, E. D. Cubuk, L. A. Pellouchoud, J. Nanda, E. J. Reed, Adv. Energy Mater.2022, 12, 2200553.
+[42] J. Li, B. Pradhan, S. Gaur, J. Thomas, Adv. Energy Mater.2019, 9, 1901891.
+[43] T. Shaﬁghfard, F. Bagherzadeh, R. A. Rizi, D.-Y. Yoo, JMaterResTech nol 2022, 21, 3777.
+[44] X. Li, Z. Hou, S. Gao, Y . Zeng, J. Ao, Z. Zhou, B. Da, W . Liu, Y . Sun, Y . Zhang, Sol. RRL 2018, 2, 1800198.
+[45] E. K. Sahin, S. Demir, Eng. Appl. Artif. Intell.2023, 119, 105732.
+[46] C. Draxl, M. Scheﬄer, J. Phys. Mater.2019, 2, 036001.
+[47] D.-S. Cao, Y.-Z. Liang, Q.-S. Xu, L.-X. Zhang, Q.-N. Hu, H.-D. Li, J. Chemom.2011, 25, 201.
+[48] B. R. Farris, T. Niang-Trost, M. S. Branicky, K. C. Leonard, ACS Sus tainable Chem. Eng.2022, 10, 10934.
+[49] M. Suvarna, P. Preikschas, J. Pérez-Ramírez, ACS Catal.2022, 12, 15373.
+[50] N. Tomar, G. Rani, V. S. Dhaka, P. K. Surolia, Int. J. Energy Res.2022, 46, 11556.
+[51] L. Yan, H.-T. Zhang, J. Goncalves, Y. Xiao, M. Wang, Y. Guo, C. Sun, X. Tang, L. Jing, M. Zhang, X. Huang, Y. Xiao, H. Cao, Y. Chen, T. Ren, F. Wang, Y. Xiao, S. Huang, X. Tan, N. Huang, B. Jiao, C. Cheng, Y. Zhang, A. Luo, L. Mombaerts, J. Jin, Z. Cao, S. Li, H. Xu, Y. Yuan, Nat. Mach. Intell.2020, 2, 283.
+[52] D. L. Swaney, G. C. Mcalister, J. J. Coon, Nat. Methods 2008, 5, 959.
+[53] Z. Fan, Q. Yang, Z. Xu, K. Sun, M. Yang, R. Yin, D. Zhao, J. Fan, H. Ma, Y. Shen, H. Xia, Sci. Rep.2022, 12, 14877.
+[54] G. Sarailidis, T. Wagener, F. Pianosi, Comput. Geosci. 2023, 170, 105248.
+[55] E. Laber, L. Murtinho, F. Oliveira, PatternRecognit. 2023, 137, 109239.
+[56] J. Xu, H. Yu, R. Xiao, Q. Liu, S. Chen, J. Manuf. Process 2023, 88, 71.
+[57] S. Caíno-Lores, A. Lapin, J. Carretero, P. Kropf, FutureGener. Comput. Syst.2020, 110, 440.
+[58] S. Kanza, C. L. Bird, M. Niranjan, W. Mcneill, J. G. Frey, Patterns 2021, 2, 100162.
+[59] Z. Zhang, H. Wang, T. J. Jacobsson, J. Luo, Nat. Commun.2022, 13, 7639.
+[60] T. W. David, H. Anizelli, T. J. Jacobsson, C. Gray, W. Teahan, J. Kettle, Nano Energy 2020, 78, 105342.
+[61] Ç. Odabasi, R. Yildirim, Nano Energy 2019, 56, 770.
+[62] D. Rengasamy, J. M. Mase, A. Kumar, B. Rothwell, M. T. Torres, M. R. Alexander, D. A. Winkler, G. P. Figueredo, Neurocomputing 2022, 511, 163.
+[63] J. N. P. Lillington, T. L. Goût, M. T. Harrison, I. Farnan, J. Non-Cryst. Solids 2020, 546, 120276.
+[64] M. S. Uddin, M. Z. Hossain, S. R. Fahim, S. K. Sarker, E. A. Bhuiyan, S. M. Muyeen, S. K. Das, Energy Rep.2022, 8, 10168.

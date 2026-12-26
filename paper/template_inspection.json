@@ -1,0 +1,192 @@
+{
+  "paragraphs": [
+    {
+      "i": 0,
+      "text": "成都工业学院",
+      "style": "Heading 1",
+      "align": "None",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 24.0,
+          "bold": null
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "text": "本科毕业论文(设计)外文翻译",
+      "style": "Heading 2",
+      "align": "None",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": null,
+          "bold": null
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "text": "A Sensitive Design of Dam Water Level Monitoring and Emergency Alert Handling System using Internet of Things",
+      "style": "Heading 3",
+      "align": "CENTER (1)",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 18.0,
+          "bold": null
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "text": "Abstract",
+      "style": "Normal",
+      "align": "JUSTIFY (3)",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 14.0,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "text": "This study presents a comprehensive approach to dam water level monitoring utilizing a range of sensing technologies and data analysis methods. The system integrates various sensors including water level sensors, humidity sensors, rainfall sensors, and ultrasonic sensors to continuously gather real-time data on key parameters within the dam environment. These sensors are strategically deployed to provide insights into water levels, environmental conditions, and potential risks such as flooding. The collected data is then processed and analyzed using advanced algorithms to detect anomalies, trends, and potential hazards. The study also investigates the integration of microcontrollers and IoT technology to automate system control, facilitate data sharing, and enable remote monitoring capabilities. Results from the implementation of this methodology demonstrate its effectiveness in providing timely and accurate information for decision-making, emergency response, and infrastructure maintenance in dam management. Overall, this research contributes to the advancement of dam monitoring practices, enhancing safety, efficiency, and resilience in the management of critical water infrastructure.",
+      "style": "Normal",
+      "align": "JUSTIFY (3)",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 12.0,
+          "bold": false
+        },
+        {
+          "font": "Times New Roman",
+          "size": 12.0,
+          "bold": false
+        },
+        {
+          "font": "Times New Roman",
+          "size": 12.0,
+          "bold": false
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "text": "I. INTRODUCTION",
+      "style": "Normal",
+      "align": "JUSTIFY (3)",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 14.0,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "i": 81,
+      "text": "Rohit Deshpande, et al., (2022), \"Dam Water Level Monitoring and Alerting System using IOT with Neural Network\", IJRASET,",
+      "style": "Normal",
+      "align": "JUSTIFY (3)",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 12.0,
+          "bold": null
+        }
+      ]
+    },
+    {
+      "i": 82,
+      "text": "",
+      "style": "Normal",
+      "align": "JUSTIFY (3)",
+      "runs": []
+    },
+    {
+      "i": 83,
+      "text": "基于物联网的大坝水位监测与应急报警处理系统设计（节选）",
+      "style": "Heading 1",
+      "align": "None",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 18.0,
+          "bold": null
+        }
+      ]
+    },
+    {
+      "i": 84,
+      "text": "",
+      "style": "Normal",
+      "align": "CENTER (1)",
+      "runs": []
+    },
+    {
+      "i": 85,
+      "text": "摘要",
+      "style": "Normal",
+      "align": "JUSTIFY (3)",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 14.0,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "i": 86,
+      "text": "本研究提出了一种综合运用多种传感技术和数据分析方法的水坝水位监测方案。该系统整合了水位传感器、湿度传感器、降雨传感器及超声波传感器等多种设备，持续采集水坝环境中的关键参数实时数据。这些传感器通过科学布局，可精准监测水位变化、环境状况及洪水等潜在风险。采集的数据经先进算法处理分析后，可识别异常现象、趋势规律及潜在隐患。研究还探索了微控制器与物联网技术的融合应用，实现系统自动化控制、数据共享及远程监测功能。实践结果表明，该方法能为水坝管理中的决策制定、应急响应及基础设施维护提供及时精准的信息支持。总体而言，本研究推动了水坝监测技术的进步，显著提升了关键水利基础设施管理的安全性、运行效率与抗风险能力。",
+      "style": "Normal",
+      "align": "JUSTIFY (3)",
+      "runs": [
+        {
+          "font": "Times New Roman",
+          "size": 12.0,
+          "bold": false
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "w": 21.00086111111111,
+      "h": 29.70036111111111,
+      "top": 2.4994305555555556,
+      "bottom": 2.4994305555555556,
+      "left": 2.4994305555555556,
+      "right": 2.4994305555555556
+    },
+    {
+      "w": 21.00086111111111,
+      "h": 29.70036111111111,
+      "top": 2.4994305555555556,
+      "bottom": 2.4994305555555556,
+      "left": 2.4994305555555556,
+      "right": 2.4994305555555556
+    },
+    {
+      "w": 21.00086111111111,
+      "h": 29.70036111111111,
+      "top": 2.4994305555555556,
+      "bottom": 2.4994305555555556,
+      "left": 2.4994305555555556,
+      "right": 2.00025
+    },
+    {
+      "w": 21.00086111111111,
+      "h": 29.70036111111111,
+      "top": 2.4994305555555556,
+      "bottom": 2.4994305555555556,
+      "left": 2.4994305555555556,
+      "right": 2.00025
+    }
+  ]
+}

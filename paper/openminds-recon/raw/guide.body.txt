@@ -1,0 +1,34 @@
+长对话与自动压缩 · OpenMinds
+长对话与自动压缩
+本站每个会话的上下文上限是  32 万 token 。设置好自动压缩，Codex 会在大约 30 万时自己整理，不会被打断。
+看到「本会话上下文已超过 32 万 token」怎么办？
+在 Codex 里输入  /compact （把前面的对话整理成摘要，接着干活），或输入  /new  开一个新会话。然后按下面设置一次自动压缩，以后就不会再遇到。
+设置自动压缩（推荐，一次搞定）
+方法一：直接用本站的 Codex 配置（最省事）
+打开本站「API 密钥」，在你的密钥后面点「使用密钥」，选「Codex CLI」。
+「目录来源」选「远程目录（Codex 0.156.0+）」。
+按页面提示复制配置，覆盖  ~/.codex/config.toml ，重启 Codex。
+用这份配置的 Codex 会自动在约 30 万时压缩，什么都不用再改。Codex 版本需要 0.156.0 或更新（终端里运行  codex --version  查看）。
+方法二：在自己的配置里加一行
+打开  ~/.codex/config.toml （Windows 是  %USERPROFILE%\.codex\config.toml ），在 文件最上面 加上：
+model_auto_compact_token_limit = 300000
+必须放在第一个  [  开头的行（比如  [model_providers.xxx] ）之前，放在它们下面不生效。
+文件里已经有这一行的，直接把数字改成  300000 ，不要写两行（重复会让 Codex 打不开）。
+保存后重启 Codex。命令行、桌面版、VS Code 插件读的都是这个文件，改一次全都生效。
+其他客户端
+OpenCode ：在  opencode.json  里把模型的  limit.context  设为  300000 ，它会在接近上限时自动压缩。
+Cline / Roo Code / Kilo Code ：在模型设置里把上下文窗口（Context Window）设为  300000 。
+其他 ：把上下文上限设在 30 万以内，并打开自动压缩或自动摘要。
+常见问题
+压缩会丢东西吗？
+Codex 会把前面的进展整理成摘要（任务目标、做到哪一步、改过哪些文件），接着干活一般不受影响。需要一直遵守的约定，写进项目里的  AGENTS.md ，每次都会带上。
+为什么有这个上限？
+长会话每发一句话，都要把全部历史重新发送一遍。超过 30 万后，回复明显变慢，模型也更容易遗忘和出错。压缩后更快、更稳，也能让更多人用上本站的额度。
+设置了还是提示？
+检查那一行是不是在第一个  [  之前、只有一行、数字是  300000 ，并且重启过 Codex。还不行就先输入  /compact ，再到频道里问。
+English
+Each conversation on this site is limited to  320k tokens . When Codex reports the limit, type  /compact  to summarize and continue, or  /new  to start over.
+To compact automatically, either copy the Codex config from  API Keys → Use Key → Codex CLI  with the  remote  model catalog (Codex 0.156.0+), or add this line at the  top  of  ~/.codex/config.toml  (before any  [section] ; if the key already exists, change its value instead of adding a second line), then restart Codex:
+model_auto_compact_token_limit = 300000
+Other clients: set the model's context window to 300000 and turn on auto-compaction.
+有问题到 Telegram 频道  t.me/openminds_one  留言。

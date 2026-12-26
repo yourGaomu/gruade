@@ -1,0 +1,879 @@
+===== PAGE 1 =====
+RESEARCH ARTICLE
+www.advmat.de
+Data-DrivenTunnelOxidePassivatedContactSolarCell
+PerformanceAnalysisUsingMachineLearning
+Jiakai Zhou, T. Jesper Jacobsson,* Zhi Wang, Qian Huang, Xiaodan Zhang, Ying Zhao,
+and Guofu Hou*
+Tunneloxidepassivatedcontacts(TOPCon)havegainedinterestasawayto
+increasetheenergyconversioneﬃciencyofsiliconsolarcells,andthe
+InternationalTechnologyRoadmapofPhotovoltaicsforecastsTOPConto
+becomeanimportanttechnologydespiteafewremainingchallenges.To
+reviewtherecentdevelopmentofTOPConcells,thisworkhascompileda
+datasetofalldevicedatafoundincurrentliterature,whichsumsupto405
+devicesfrom131papers.Thismayseemlikeasurprisinglysmallnumberof
+cellsgiventherecentinterestintheTOPConarchitecture,butitillustratesa
+problemofdatadisseminationintheﬁeld.Notwithstandingthelimited
+numberofcells,thereisagreatdiversityincellmanufacturingprocedures,
+andthisworkobservesagradualincreaseinperformanceindicatingthatthe
+ﬁeldhasnotyetconvergedonasetofbestpractices.Byanalyzingthedata
+usingstatisticalmethodsandmachinelearning(ML)algorithms,thisworkis
+abletoreinforcessomecommonlyheldhypothesesrelatedtotheperformance
+diﬀerencesbetweendiﬀerentdevicearchitectures.Thisworkalsoidentiﬁesa
+fewmoreunintuitivefeaturecombinationsthatwouldbeofinterestfor
+furtherexperimentallystudies.Thisworkalsoaimstoinspireimprovements
+indatamanagementanddisseminationwithintheTOPConcommunity.
+J.Zhou,T.J.Jacobsson,Q.Huang,X.Zhang,Y.Zhao,G.Hou
+InstituteofPhotoelectronicThinFilmDevicesandTechnologyofNankai
+University
+NankaiUniversity
+Tianjin300350,China
+E-mail:jacobsson.jesper.work@gmail.com;gfhou@nankai.edu.cn
+J.Zhou,T.J.Jacobsson,Q.Huang,X.Zhang,Y.Zhao,G.Hou
+KeyLaboratoryofPhotoelectronicThinFilmDevicesandTechnologyof
+Tianjin
+Tianjin300350,China
+J.Zhou,T.J.Jacobsson,Q.Huang,X.Zhang,Y.Zhao,G.Hou
+EngineeringResearchCenterofThinFilmPhotoelectronicTechnology
+MinistryofEducation
+Tianjin300350,China
+J.Zhou,T.J.Jacobsson,Q.Huang,X.Zhang,Y.Zhao,G.Hou
+StateKeyLaboratoryofPhotovoltaicMaterialsandSolarCells
+Tianjin300350,China
+Z.Wang
+SchoolofMicroelectronics
+TianjinKeyLaboratoryofImagingandSensingMicroelectronicTechnology
+TianjinUniversity
+Tianjin300072,China
+The ORCID identiﬁcation number(s) for the author(s) of this article
+canbefoundunder https://doi.org/10.1002/adma.202309351
+DOI:10.1002/adma.202309351
+1.Introduction
+The last decade has witnessed a rapid de-
+velopmentoflow-cost,low-carbonmethods
+of harnessing solar energy.[1] Although
+several concepts have been investigated
+as silicon (Si) substitutes, including or-
+ganic photovoltaics (OPV) and hybrid
+perovskites, Si-based solar cells are still
+regardedasoneofthemostsuitableroutes
+for photovoltaic industry upgrades. [2]
+As early as 1983, M. A. Green et al. ex-
+plained the advantages of metal-insulator-
+semiconductorstructuresforsilicon(Si)so-
+lar cells, which played a cornerstone role
+in the subsequent design of diﬀerent types
+of cell structures.[3] In 2013, the tunnel ox-
+ide passivated contact (TOPCon) was in-
+troduced, which is based on a passivated
+contact of heavily doped polycrystalline sil-
+icon(poly-Si)ﬁlmsonultra-thinsiliconox-
+ide(SiOx)interlayers.[4] Thosecontactstruc-
+tures have shown superior surface passiva-
+tionandcarrierselectivityandcanachievea
+signiﬁcant eﬃciency gain.[5,6] Poly-Si/SiOx
+contactsarealsostableathightemperaturesmakingthemcom-
+patible with current industry standards for metallization, which
+couldspeedupmassproductionofSicellswitheﬃcienciesabove
+25%.[7] Therehasbeenasteadystreamofneweﬃciencyrecords
+based on cells with TOPCon contacts and the current record is
+26.89%, which not is that far from the technological achievable
+28.7% proposed by Schmidt et al.[8,9] The rate of progress has,
+however, slowed, showing the need for new ideas and a more
+thorough analysis to overcome the remaining eﬃciency bottle-
+necks.
+Figure 1a illustrates the structure of diﬀerent types of TOP-
+Con solar cells. In the TOPCon structure, a 1–3 nm thin layer
+of an interfacial oxide and a layer of heavily doped poly-Si are
+stackedontheSi-base.Thisisaccomplishedbyfourbasicsteps:
+interfacialoxidedevelopment,a-Si/poly-Silayerdeposition,high-
+temperatureannealingat700–1050 °Cinaninertenvironment,
+and a hydrogenation process used to passivate defects within
+the poly-Si layer as well as interfacial defects in the vicinity of
+SiOx.[10,11] Each of those processes can be done with various
+methods, all having their own set of adjustable parameters, and
+much work has been done to ﬁnd the best combination of pro-
+cessroutes.[8,12,13] InadditiontothefactorsrelatedtotheTOPCon
+structure,thedeviceperformancesalsodependontheproperties
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(1of13)
+
+
+===== PAGE 2 =====
+www.advancedsciencenews.com www.advmat.de
+Figure 1.Evolution of TOPCon cell performance. a) Illustrations of diﬀerent TOPCon solar cell structures. The corresponding structures are obtained
+fromreferences.[29,32,33] Thepassivatedcontactisbasedonthestructureofaheavilydopedpoly-Silayeronanultra-thinSiO x interlayer.Itshouldalsobe
+notedthatotherstructuresexist;forexample,itispossibletopreparebifacialdevicestomakefulluseofreﬂectedandscatteredlight. [34] Suchstrategies
+are,nevertheless,atanunder-exploitedstagewithinsuﬃcientdataandnotcoveredinthisstudy.b)Conceptualdevelopmentofhigh-eﬃciencySisol ar
+cells, where continuous technological innovation has enabled an eﬃciency growth of about 0.5–0.6%abs per year. Al-BSF refers to the aluminum back
+surfaceﬁeld.c)Marginalhistogramofconversioneﬃcienciestestedunderstandardconditions.Densitycolormappingisusedtovisualizethedensi ty
+ofdatapoints.d)Performanceparameters( VOC,JSC,and FF)asafunctionofthecelleﬃciency.
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(2of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 3 =====
+www.advancedsciencenews.com www.advmat.de
+Table 1.Detailsoftheextractedfeatures.
+Features Parameterspace
+Structuredeﬁnition:
+Cell type (CT) 3
+PNjunctionlocation(PN) 2
+IBCstructure(IBC) 2
+Double-sidedTOPConstructure(DS) 2
+Substrate:
+c-Sithickness(CSI T) 145–400 μm
+c-Siresistivity(CSI R) 0.5–80 Ω·cm
+c-Sicrystalorientation(CSI O)3
+c-Sicrystalgrowthmethod(CSI G)3
+Ultra-thininterfaciallayer :
+Interfacialpassivationlayermaterial(IPL M)5
+Interfacialpassivationlayerpreparationmethod(IPL P)1 2
+Interfacialpassivationlayerthickness(IPL T) 0–2.2nm
+Heavilydopedpoly-Si :
+Dopedlayerdepositionmethod(DOP D)5
+Dopedlayerthickness(DOP T) 6–450nm
+Dopedlayerdopingmethod(DOP M)6
+Dopedlayeradditionaldoping(DOP A)5
+Annealingtemperature(AT) 580–1050 °C
+Optimizationprocess:
+Hydrogenationmethod(HM) 5
+Cell metrics:
+opencircuitvoltage( VOC) 425.7–741mV
+shortcircuitcurrentdensity( JSC) 28–43.3mAcm −2
+ﬁllfactor( FF) 38–84.52%
+photoelectricconversioneﬃciency( Eﬀ) 6.52–26.1%
+Note:Forcategoricalvariables,theparameterspacerepresentsthenumberoffeature
+categories,whilefornumericalvariablesitrepresentstherangeofvariation
+such as the c-Si substrate, the device architecture, and the cell
+preparation process. This forms a large and complex parameter
+space which increases the challenge of identifying the optimal
+parameters.[14,15]
+The ﬁeld has not yet converged to standard procedures con-
+cerning TOPCon deposition. In recent years, more and more
+scholars in the ﬁeld of photovoltaics have recognized the rapid
+development and great potential of machine learning (ML) in
+high-throughputcomputingandinnavigatingincomplexmulti-
+dimensional physicochemical spaces. This have already fuelled
+researchrelatedtoforexampleperovskitesolarcells,organicso-
+lar cells, tandem devices, etc. However, it is still an unutilized
+conceptforTOPConcells. [16–18] Inthiswork,wehaveconducted
+acomprehensiveliteratureassessmentofTOPConcellstoiden-
+tify the best working procedures and to determine where addi-
+tional eﬀorts should be directed. We have identiﬁed 131 papers
+withoriginaldevicedataforTOPConcells.Fromthosepapers,we
+were able to extract data for 405 individual devices. Commonly,
+onlytheresultsofthechampioncellsarepresented,resultingin
+limiteddataperpaper.Manypapersdealwithdouble-sidedpassi-
+vatedsamplesandhavenodataforcompletedevices,wherefore
+they have been left out from the analysis. Although limited by
+the small amount of data, we have explored to which extent ML
+canprovidevaluableinformationforguidingfutureoptimizing.
+Moreover,giventhecurrentinterestinTOPConcells,wecanex-
+pectthedatasettogrowwithtime,whichwillincreasetherelia-
+bilityandaccuracyoftheanalysis.
+For each device, we have collected data about the substrate
+and the core TOPCon structure. The extracted data include de-
+vicestructure,substrateinformation,interfacialpassivationlayer
+preparation, doping layer preparation, hydrogenation method,
+and device performance parameters. Each of those categories
+hasseveralsubcategories.Thecomplexityanduncertaintyofthe
+TOPConcellproductionprocesshaveledtoitscurrentyieldbe-
+ing lower than traditional passivated emitter and rear contact
+(PERC) and heterojunction (HJT) devices.[19,20] Therefore, cell-
+to-cell and batch-to-batch ﬂuctuations can be substantial, which
+is a challenge in the development of TOPCon solar cells.[21–23]
+Therearealsovariationsbetweenlabs,sosomethingthatseems
+to be important in one lab may not matter in another. Two no-
+tableexamplesincludethetemperature-drivencrystallizationdy-
+namicsofthepoly-Silayer(i.e.,thediscrepancybetweentheset
+andtheactualtemperatures)andthemeasurementoftheultra-
+thin interfacial oxide layer.[24–26] This is often attributed to un-
+recognized, uninvestigated, unknown, or concealed characteris-
+tics that may have an eﬀect. Aggregating device data as we do
+here will to some extent overcome this issue. The collected data
+isanalyzedusingstatisticalmethodsandseveralMLalgorithms.
+Thegoalhasbeentodeterminetheimportanceofdiﬀerentma-
+terialchoices,revealthecriticalvariablesaﬀectingthedeviceper-
+formance, and ﬁnd strategies to improve performance further.
+This work will provide both the academic and the industry with
+examples of existing problems and directions for how to solve
+them.[27]
+2.ResultsandDiscussion
+2.1.ReviewandAnalysisofLiterature
+The evolution of Si solar cells is illustrated in Figure1b,w h i c h
+shows how continuous eﬃciency gains have been achieved
+by stepwise technological advancements. At present, the de-
+velopment of PERC devices has slowed down.[11] Recombina-
+tion at the metal/semiconductor interface is a fatal ﬂaw of
+this concept and has prevented it from further development.[4]
+Progress toward higher eﬃciency has instead continued thanks
+totheintroductionofnewpassivation contactconcepts, likethe
+TOPCon architecture, which has the potential to outperform
+conventionalPERC-typesolarcells. [11] Morethan26%eﬃciency
+has been reached over the last 4 years by employing front and
+backcontactedorinterdigitatedbackcontact(IBC)designswith
+variouskindsofdopedsubstratesinsmall-areacellsthatusepoly-
+Si junctions.[28–30] Both in terms of compatibility with existing
+production lines and theoretical maximum limits, TOPCon de-
+viceshaveacompetitiveadvantagetootherarchitecturessuchas
+siliconheterojunction(SHJ)anddopant-freeasymmetrichetero-
+geneouscontact(DASH),andhavethusrecentlyattractedmore
+attention.[31]
+InFigure 1c,theevolutionoftheTOPConsolarcellisshown
+byplottingtheconversioneﬃciencywithrespecttothepublica-
+tiondateofalldevices.Thisindicatestheanticipatedmovement
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(3of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 4 =====
+www.advancedsciencenews.com www.advmat.de
+Figure 2.The conversion eﬃciency as a function of the numerical variables of TOPCon solar cells. a) CSIT.b )C S IR. c) AT. d) DOPT.e )I P LT.D e n s i t y
+colormappingisusedtovisualizethedensityofdatapoints.
+toward better performance as well as providing a feeling of the
+underlyingvariabilityoftheperformancedistribution.Asshown
+in Figure1d, the data can also be used to illustrate trends and
+variability in open-circuit voltage (VOC), short-circuit current
+density (JSC), and ﬁll factor (FF), with respect to the device
+eﬃciency (Eﬀ). The current state-of-the-art cells present a clear
+advantage in theirJSC compared to ordinary cells. Apparently, it
+hasnotyetformedauniﬁedtopstandard,whichmayrevealthe
+directioninwhichtheTOPConcellsneedtobeoptimized.Opti-
+mizingJSC thusappearsasakeytowardobtainingstate-of-the-art
+TOPConcells.
+With the TOPCon dataset, it is simple to separate the data
+for devices with diﬀerent Si wafer types. The DOI informa-
+tion for the original data sources is included for convenience.
+After careful selection, the features we analyzed include: cell
+type (CT), PN junction location (PN), interdigitated back con-
+tact structure (IBC), double-sided TOPCon structure (DS), c-Si
+thickness (CSIT), c-Si resistivity (CSIR), c-Si crystal orientation
+(CSIO), c-Si crystal growth method (CSIG), interfacial passiva-
+tion layer material (IPLM), interfacial passivation layer prepara-
+tionmethod(IPL P),interfacialpassivationlayerthickness(IPL T),
+doped layer deposition method (DOPD), doped layer thickness
+(DOPT), doped layer doping method (DOPM), doped layer addi-
+tional doping (DOPA), annealing temperature (AT), and hydro-
+genation method (HM) (Table1). Based on the observation that
+thecertiﬁedTOPConcellrecordscollatedbyM.A.Greenetal. [35]
+appear to follow an S-shaped logistic growth curve, we ﬁtted ex-
+isting industrial (large-area) TOPCon solar cell data collected by
+D. Yan et al.[36] and attempted to explain the pattern (see more
+details in NotesS1, Supporting Information). Regardless of the
+cell type, the evolution of eﬃciency for large-area TOPCon so-
+larcellsexhibitsthetypicallogisticcurve(Figure S1,Supporting
+Information),characteristicoftheintroductionofnewtechnolo-
+gies. If the present rate of advancement is maintained, the lim-
+itations seem to be reached within the next few years. The new
+concept represented by passivated contact technology is the key
+to breaking the development bottleneck, and its mature appli-
+cation will inject new vitality into the development of TOPCon
+cells.[37,38]
+2.2.DataDistributionandCorrelationAnalysis
+There is not one single key metric of device performance but
+several, all with their own merits and limitations. InFigure
+2, the distribution estimation, that is, the eﬀect individual
+numerical features have on cell performance, is given. For an
+intuitive view, darker colors represent more concentrated dis-
+tributions. Not surprisingly, the chosen features have a notable
+impact on the average device eﬃciency. Most state-of-the-art
+deviceshavebeenmadewithac-Sithickness(CSI T)of ≈300 μm
+(Figure 2a), which appears to be an appropriate thickness for
+the c-Si base. For c-Si resistivity (CSIR) and the annealing tem-
+perature (AT), the observations largely align with the prevailing
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(4of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 5 =====
+www.advancedsciencenews.com www.advmat.de
+thinking (Figure2b,c), with CSIR at about 1Ω·cm and AT at
+≈900 °C being the most common, as well as reasonable good
+choices. The doped layer thickness (DOPT) exhibits a more
+dispersed distribution (Figure2d), with high-eﬃciency cells not
+conﬁned to a speciﬁc interval, even if too high a value seems to
+haveanegativeeﬀect.Thisstemsfromtheversatilityofthepoly-
+Silayer,includingcontact,in-diﬀusionbarrieraction,ﬁeldeﬀect,
+gettering,andlightabsorption. [25] Fortheinterfacialpassivation
+layer thickness (IPLT), the observations are somewhat unex-
+pected(Figure 2e).Althoughitisgenerallyacceptedthat ≈1.5nm
+isideal,weobservethatathickerIPL T bringsanincreaseineﬃ-
+ciency.Thismaybeduetointernaloptimizationofthestructure
+which can enhance surface passivation while ensuring carrier
+tunneling.
+Withtheaggregateddata,itispossibletovisuallycomparethe
+categoricalparameters( Figure3).Bylookingatthecelltype(CT)
+(Figure3a) we can for example observe that on average there is
+nosigniﬁcantdiﬀerencebetweennandp-typecells.Historically,
+n-TOPConhasbeenpreferredbutthedataindicatesthattherace
+betweennandp-typecellsisfarfrombeingdecided.Withregard
+tothestructureinformationofthecell(Figure 3b–d),theconven-
+tional choices, that is, PN junction location (PN)= Front, IBC
+structure (IBC)=No, and double-sided TOPCon structure (DS)
+=Nohaveperformedbetter,whileothernewstructuraldesigns,
+despite their speciﬁc advantages, seem to require further devel-
+opment.Forthechoiceofc-Sisubstrate,thec-Sicrystalorienta-
+tion(CSIO)of(100)hasadeﬁniteadvantage(Figure 3e).Forthe
+c-Sicrystalgrowthmethod(CSI G),ﬂoat-zone(FZ)appearstoper-
+formbetter(Figure 3f),butthecostconstrainsitsversatility.One
+of the technologically appealing aspects of the doped layer addi-
+tionaldoping(DOP A)isthetunabilityofthebandgap.Thechal-
+lengethereistoimprovetheopticalresponsewithoutsacriﬁcing
+otherproperties,thatis,electricalandpassivationproperties,and
+thusimprovetheﬁnaleﬃciency(Figure 3g).Forthedopedlayer
+depositionmethod(DOP D),PECVDorLPCVDhasbeenthecon-
+troversialchoicesinacademiaandindustry,withthetwodevelop-
+mentsgoinghandinhand(Figure 3h).Thechoiceofthedoped
+layerdopingmethod(DOP M)isevenmorevaried,withnoneap-
+pearingbetterthantheothers(Figure 3i).Anothercriticalaspect
+related to device performance is the oxide layer-related param-
+eters. HNO3 and thermal treatment are still the most common
+methods of the interfacial passivation layer preparation method
+(IPLP),andrepresentthecurrentstate-of-the-art,butothernovel
+approaches,suchasN 2O,arealsoworthyofattention(Figure 3j).
+Asforthechoiceofmaterialfortheinterfacialpassivationlayerit-
+self,nothingthatbeatsSiO x hasemergedsofar(Figure 3k).Most
+deviceshavebeenmadewithdepositingH-richlayersasthehy-
+drogenationmethod(HM)(Figure 3l).Otheremergingmethods
+have so far not been able to replace it but can be seen as valu-
+ablecomplements,andtheeﬀectsofsuperimposingthevarious
+approaches would be interesting to explore in subsequent stud-
+ies. For reference, the best performing cell in the dataset uses
+CT = p, PN= rear, IBC= Yes, DS= No, CSIT = 300 μm, CSIR
+= 1.3 Ω·cm, CSIO = -, CSIG = FZ, IPLM = SiOx,I P LP = ther-
+mal, IPLT =2.2 nm, DOPD =LPCVD, DOPT =225 nm, DOPM
+=ion-implantation,DOPA =No,AT =900 °C,andHM =H-rich
+layers.[28] By looking at each parameter in isolation it is reason-
+abletoassumethatbettercellscanbemade.Thistypeofanalysis
+canhelpincircumventsubjectiveassumptionsandgetaccurate
+judgmentsfromrealisticdata.Althoughitispossibletoanalyze
+andgetvaluableinformationoftheeﬀectofaparticularvariable
+onadeviceinisolationinthisway,itdoesnotcaptureinterdepen-
+dencies.Tocapturethattypeonnon-linearitiesamoreextensive
+analysisfollows.
+The diversity of the feature space, and how eﬀorts have clus-
+ter around a few tested procedures, have been illustrated with
+a Sankey-diagram (Figure 4). This highlights the complex and
+diverse information process in the preparation of TOPCon so-
+lar cells and clariﬁes the way diﬀerent feature choices cluster
+together. This clearly shows the most dominant and complete
+technologicalroutes,aswellasillustrateshowtheTOPConcom-
+munityhistoricallyhavefavored.Despitethelargeamountofdi-
+versity, there are some standardized recipes/architectures. This
+alsogivesahintthateveniflimitedtoalreadytestedprocedures,
+thereisalargeunexploredparameterspacethatpotentiallyhold
+high performing devices. Taking the average of the options in
+Figure 3 as the standard, we tried to ﬁnd the “champion cell”
+wheneveryfeatureis“optimallyselected,”butitturnedoutthat
+such a cell has not just been reported. This provides a clear il-
+lustration of how TOPCon cells still need further research and
+developmentwithinthevarietyofprocessroutestochoosefrom.
+Wealsoexaminedtheparametersofsomeofthebestcellsfrom
+theliterature,excludingsomestandardoptions,whichindicated
+that CSIG = FZ and higher IPLT could be particularly interest-
+ingcombinationtoexplore,especiallytogetherwithappropriate
+DOPA andHMoptimization.
+In Figure 5, the correlation between the numerical features
+and the dependent variablesVOC, JSC, FF, and the eﬃciency is
+analyzedusingacorrelationheatmap.Darkercoloredandlarger
+squaresrepresentmorerobustcorrelation.Notsurprisingly,the
+conversion eﬃciency correlates strongly withVOC, JSC,a n dFF.
+VOC andFFalsoshowastrongcorrelation,whichisexpectedas
+FFintheidealdiodecaseiswhollydeterminedby VOC.Whilestill
+highly correlated, theJSC is, however less strongly correlated to
+VOC andFF.Thishighlightstheimportanceofﬁndingstrategies
+thatboostboth VOC andJSC simultaneously,andonecannotrely
+on that what increases one of them also will increase the other.
+One example of such a method is in situ O-incorporation into
+poly-Siﬁlms,whichcanimprove VOC andJSC simultaneously,al-
+beitwhileslightlysacriﬁcing FF.[13] Tounderstandhoweachfea-
+turecontributestothephotovoltaicparameters,wefollowedthe
+groupingofnumericalandcategoricalvariables,andplottedthe
+correlation heatmap (Figure5) and data distribution diagrams
+(Figure S2, Supporting Information). Note that the correlation
+betweenthenumericalfeaturesandthe I-Vparametersisbased
+ontheoveralldataandcannotbeusedtoassesstheimportanceof
+thesefeaturesdirectly.Forexample,CSI T andIPLT aresigniﬁcant
+herebecauseoftheirrelativelymonotonousimpactondeviceper-
+formance. In contrast, CSIR, DOPT, and AT are not signiﬁcant
+due to the dispersion of their optimal ranges, consistent with
+Figure2.
+Althoughtheaboveanalysesandjudgmentsbasedontheavail-
+able data are theoretically sound, the historic data may be de-
+ceptive for a rapidly evolving ﬁeld. We should thus see those re-
+sult as indicative and take existing domain knowledge into con-
+sideration when evaluating them. An illustrative example is the
+introduction of the IBC structure, where the PN junction and
+the metal contacts are located at the back of the cell, wherefore
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(5of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 6 =====
+www.advancedsciencenews.com www.advmat.de
+Figure3. Boxplotsofthecategoricalvariableswithrespecttotheconversioneﬃciency.a)CT.b)PN.c)IBC.d)DS.e)CSI O.f)CSI G.g)DOP A.h)DOP D.
+i)DOPM.j)IPL P.k)IPL M.l)HM.n-mc-Si(n-typemulti-crystallinesilicon),CZ(czochralski),FZ(ﬂoat-zone),PECVD(plasmaenhancedchemicalvapor
+deposition),LPCVD(low-pressure chemicalvapordeposition),HWCVD(hotwireassistedchemicalvapordeposition),ALD(atomiclayerdeposition) ,
+RPHP(remoteplasmahydrogenpassivation),FGA(forminggasannealing).Inthe x-axisoftheboxplots,“-”indicatesthatthereisnorelevantexplanation
+forthisdataintheliterature.
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(6of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 7 =====
+www.advancedsciencenews.com www.advmat.de
+Figure4. Sankeydiagramshowingthefeaturedistribution.Thewidthofthebranchextendingtotherightcorrespondstothesizeofthedataﬂow.
+Figure 5. The relationship between device performance and inﬂuencing
+factors.Correlationheatmapbetweenthedependentvariablesofcellper-
+formance and their relationships with independent numerical variables.
+Positive and negative associationsare indicated by diﬀerent colors, while
+the size of the square and the number of “*” indicate the strength of the
+association.
+the front side is no longer aﬀected by metal electrode shield-
+ing,whichisadvantageousforthe JSC.Meanwhile,thebackside
+can allow a wide metal grid to reduce the series resistanceRs,
+thusincreasing FF.Additionally,thepassivationofthefrontsur-
+face ﬁeld also brings a certain gain ofVOC. Combining these
+three aspects, TOPCon cells with an IBC architecture outper-
+form its rivals in terms of potential eﬃciency. However, this is
+not reﬂected in the data, which probably is due to the fact that
+the complexity of the IBC process limits its popularization and
+requites further development to be better adapted to TOPCon
+cells.
+Thestrongcorrelationbetweenvariousfactorsmeansthatde-
+velopmentoftenrequiresmodifyingmultiplefeatures.Byusing
+techniques such asassociation analysis, it ispossibleto identify
+connectionsbetweenseeminglyunrelatedparametersexpressed
+in the form of association rules or frequent itemsets.[39,40]
+The Apriori algorithm was used to mine frequent itemsets
+of association rules in two stages: candidate set creation and
+downward closed detection of plots. The devices were grouped
+in three categories, that is, devices with eﬃciencies below 20%,
+between 20 and 22%, and over 22%, deﬁned as low, medium,
+and high-eﬃciency cells. The results are summarized in Table
+S1, Supporting Information. An example, of one of the asso-
+ciation rules and how it is described is: (PN_Front, CSIG_CZ,
+DOPD_LPCVD,IPLP_thermal)→(Eﬃciency(>22))X→Y.Xthere
+represents the left term of the rule andY represents the right
+term. Xis (PN_Front, CSIG_CZ, DOPD_LPCVD, IPLP_thermal)
+and Y is (Eﬃciency(>22)). Three key values in this rule are the
+support, that is, P(X, Y) = 0.129; the conﬁdence, that is, P(Y, X)
+= 0.712; and the lift, that is, P(Y|X)/P(Y) = 1.591. The meaning
+of this rule is that when PN= Front, CSIG = CZ, DOPD =
+LPCVD, and IPLP = thermal, the probability of an eﬃciency
+within the interval (>22) is 71.2%, and that the probability of
+theeﬃciencytobewithinthisintervalis1.591timesthatofthe
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(7of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 8 =====
+www.advancedsciencenews.com www.advmat.de
+Figure6. DiﬀerentmodelsforpredictingtheperformanceofTOPConcells.a–c)Avisualizationofthepredictedeﬃciencyresultsusingdiﬀerentmodels:
+Lasso,RF,andNN.Alldevicesinthetestsetareshownonthegraphs,withthehorizontalaxisrepresentingtheactualvalueofaspeciﬁcdeviceparamet er
+andtheverticalaxisrepresentingthetrainedpredictionresultoftheparameter.Ideally,thedatashouldlieonaperfectdiagonal(dashedline).T hered
+lines indicate the linear ﬁt of the data points, while the dark pink and light pink areas represent the 95% conﬁdence band and 95% prediction band,
+respectively.
+general case. In total, we mined 60 association rules linked to
+high-eﬃciencyTOPConcellswhichcanbeusedasasoursofin-
+spirationforfutureexperimentalstudies.Theliftoftherulesare
+currently limited by the size of the dataset and can be expected
+to increases when the dataset is expanded. High-eﬃciency cells
+may be characterized by identifying the features that contribute
+most to their success via the application of association rule
+mining.Inthisway,thepotentialrelationshipbetweenfactorsis
+revealed, which can be used as a guide for further experimental
+explorations.
+2.3.PerformancePredictionsUsingDiﬀerentMLAlgorithms
+Theperformanceweremodeledusingdiﬀerentalgorithms.Low-
+performing data (<20%) were eliminated to decrease the noise
+withinthedataset;hence,thealgorithmwillnotoverﬁtandgen-
+eratepredictionsbasedonthisnoise.Inaddition,bydeletingde-
+vices with poor performance, the algorithm will concentrate on
+thefeaturevaluesthatresultinenhancedperformance. [41,42] The
+guidelinesformodelconstructionareshowninFigure S3,S up-
+portingInformation.ThedatawereﬁttedusingLassoregression
+(Lasso),randomforest(RF),andaneuralnetwork(NN).Wealso
+triedamodelfusionapproachwithastackingintegratedmethod
+(Stacking),thebasicideaofwhichistofusetheresultsofmulti-
+plemodelstoimprovethepredictionrate. [43] TheStackingmodel
+did, however, mainly inherit the characteristics of RF and is not
+discussed further. The parity plots are displayed inFigure 6a–c
+(comparisonfor VOC,JSC,and FFcanbeseeninFigure S4,S up-
+portingInformation).AdditionalﬁttingmetricsarelistedinTable
+S2,SupportingInformation.TheRFalgorithmprovidesthebest
+ﬁt,evenifthepredictivepowerislessthanwhatonewouldhope
+forwithameanabsoluteerrorfortheeﬃciencyof ≈0.5absolute
+percentunit.However,itisgoodenoughtobeusedasaninitial
+exploratorytoolforestimatingthepossibleperformanceofcells
+using diﬀerent permutations and combinations of the features,
+whichisvaluableasonlyafewpossiblecombinationshavebeen
+testedinexperiments. [44–46] Infact,mostexperimentsjustfollow
+thefootstepsofothers,asseenintheSankeydiagraminFigure 4.
+With more data we expect the predictive power of this approach
+toincrease.
+2.4.FeatureImportanceAnalysis
+Based on the random forest model we have estimated the fea-
+tureimportance,whichcanassistinﬁlteringfeaturestoacertain
+extent, thus improving the robustness of the model.[47] The cell
+optimization is often limited by a single photovoltaic parameter
+bottleneck.Forexample,inaprocedureresultingincellswithlow
+VOC,itwouldbevaluabletoknowwhichfeaturestostarttomod-
+ify that most likely could lead to a breakthrough. Extracting fea-
+tureimportancefromaRFmodelcanbeviewedasselectingthe
+optimal feature from the generated multiple decision trees.[48]
+We have studied the relevance of each feature based on the RF
+model (Figure 7). Larger values indicate higher feature impor-
+tance,evenifalowvaluenotnecessarilyimplytheperformance
+tobeindependentofthatfeatureasseveralcorrelatedfactorscan
+encodethesameinformation.Wehavequantiﬁedthefeatureim-
+portance for models predicting eﬃciency,VOC, JSC,a n dFF and
+rankedthefeaturestovisualizetheirimportance.Forthedevice
+eﬃciency,therankingfromhightolowisCSI R,CSIT,DOPT,A T ,
+IPLT,DOPD,IPLP,HM,DOP M,CSIG,DOPA,PN,CSI O,IBC,CT,
+DS,IPLM.Thiscoincidesreasonablewellwiththesimplisticanal-
+ysisinFigures 2and3.Withthisanalysis,weobtainedacharac-
+teristicrankingofthefactorsaﬀectingtheeﬃciency,aswellasthe
+factors aﬀecting the otherI–Vparameters (VOC, JSC, FF), which
+ispracticalandallowsustobridgethegapinpreparedcells.
+Featureimportanceidentiﬁesthefeaturesthathaveamoresig-
+niﬁcant impact on the ﬁnal model. Still, it is not possible to tell
+how the features relate to the ﬁnal predictions. The Shapley ad-
+ditiveexplanation(SHAP)isanexplainableartiﬁcialintelligence
+framework originally derived from coalitional game theory that
+can be used to unravel the decision processes and quantify the
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(8of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 9 =====
+www.advancedsciencenews.com www.advmat.de
+Figure 7.An RF model-based feature importance describing the relationship between diﬀerent features and the photovoltaic performance of TOPCon
+solarcells.a) VOC.b) JSC.c) FF.b)Eﬃciency.Largervaluesindicatehigherfeatureimportance.
+correlationbetweenfeaturesandoutcomes.ASHAPanalysisof
+the RF model shows the ranking results of feature importance
+fromhightolowbasedontheSHAPvalue( Figure8).Duetothe
+diﬀerentcalculationprinciples,thefeatureimportancebasedon
+SHAPvaluecouldbediﬀerentfromthatbasedonRF,butinthis
+casethetwoapproacheslargelyoverlap.Inthisstudy,weused17
+featuresdirectlyrelatedtotheTOPConstructure.Infuturestud-
+ies it would be possible to more, fewer, or other features which
+couldinﬂuenceboththeperformanceandthecomplexityofthe
+models.[49,50]
+2.5.DevelopingHeuristicsbyDecisionTreeAnalysis
+To determine the characteristics and circumstances inﬂuencing
+high-eﬃciencycellsand,iffeasible,toconstructsomeheuristics,
+a decision tree analysis was conducted.[51] This can be viewed
+as a feature selection that reduces the complexity of the model
+to such a structure that may reveal a directionally optimized
+decision-making process.[52,53] Figure9 shows the decision tree
+builtfortheimprovedperformanceofTOPConcells.Thethresh-
+olds for each step are visible in the boxes, with darker ﬁll col-
+ors representing better search results. For example, from the
+decision tree of eﬃciency, the highest average cell eﬃciency is
+25.737%whenCSI R≤1.45Ω·cmandCSI T>270 μm.Also,theav-
+erage cell eﬃciency is only 21.906% when CSIR lies in the in-
+terval(1.45–7.75] Ω·cm.Knowingthecriteriaforintermediateef-
+ﬁciencies would not be helpful in practice, given that one gen-
+erally must be aware of the guidelines or heuristics to follow
+to achieve high performance or to stay away from poor perfor-
+mance. The original complex parameter settings get simpliﬁed
+subtreesafterthepruningprocess(generalizationprocess). [54–56]
+In this way, we quantify and specify the requirements of the es-
+sentialfactorscapturedinthefeatureimportanceanalysis,which
+can be used directly as a theoretical guide for the experimental
+optimization.
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(9of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 10 =====
+www.advancedsciencenews.com www.advmat.de
+Figure8. SHAPvaluesdisplayingtheeﬀectofdiﬀerentfeaturesonthephotovoltaicperformanceofTOPConsolarcells.ThehighertheabsoluteSHAP
+value, the greater the inﬂuence of the feature on the model output. The y-axis represents the diﬀerent features, and the colors indicate the low to high
+valuesofthediﬀerentfeatures,withlowvaluesoffeaturesinblueandhighvaluesinred.
+3.ConclusionandFutureOutlook
+Thisstudyprovidestwofeaturesthatmayenhanceexperimental
+studiesandevaluationsonTOPConsolarcellstechnology:1)the
+compilationofadatasetbuiltfrom405devicesfrom131papers,
+and: 2) a series of rules on cell performance and heuristics for
+optimizationthathavebeenobtainedbasedonthisdataset.The
+overallworkﬂowfortheaccelerateddesignofhigh-performance
+TOPCon solar cells can be seen inFigure 10. Data scarcity is
+stillalimitingfactorforbeingtounlockthefullpotentialofML,
+but the data collected for this project still provides us with valu-
+able information and new insights, such as the ranking of the
+importance of critical features and the “secret sauce” of high-
+eﬃciencycells.Empiricalsubjectivejudgmentsandquantitative
+numerical criteria validate its reliability. Compared with a trial-
+and-errormethodology,thisdata-drivenapproachhasthepoten-
+tial to speed up the experimentation process. However, being a
+data-drivenmethodology,theamountandqualityofdatadirectly
+impact ML accuracy. As there is currently a lack of data for ac-
+curate predictions, it is crucial to accelerate the construction of
+materialdatabasesforfutureMLdevelopment.Wehereadvocate
+for a detailed description of the cell preparation process in the
+literature, rather than simply describing that a better result was
+obtained, and hope this project will inspire better data manage-
+ment and a culture of data sharing in the TOPCon community.
+Thesigniﬁcanceofourresearchliesinpioneeringtheinitialex-
+plorationofcombiningMLwithTOPConsolarcells,whichcould
+serveasasourceofinspirationforfurtherexperimentalstudies.
+This work provides a feasible example of the application of the
+statistical method for TOPCon performance assessment based
+on a current dataset of historical data and provides a reference
+forfurtherdataminingprojects.
+Ongoingeﬀortsindataaggregationanddisseminationwillbe
+critical to the continued growth of ML-based approaches. These
+methods yield some conclusions and heuristics that cannot be
+reachedbyothermethods,buttheultimatevalueofthesemeth-
+odsismeasuredbywhethertheresultsoftheseanalysesareval-
+idatedinthelaboratoryandultimatelymakeittotheproduction
+line. In the future, we intend to include more literature data in
+thedataset,allowingustouseMLandotherartiﬁcialintelligence-
+basedtechniquestodrawmoresolidanddetailedconclusions.In
+subsequentstudies,wewillfocusontheTOPConstructureitself,
+usingthedouble-sidedsymmetricpassivatedsamplesastheob-
+ject of study to analyze the passivation performance, increasing
+the number of samples while also reducing the number of fea-
+turedimensions,whichisexpectedtoimprovetheaccuracyand
+reliabilityofthemodel.TheguidanceprovidedbyMLhasthepo-
+tentialtosimplifytheoriginal“trialanderror”researchmethod,
+considerably shorten the research cycle, speed up the optimiza-
+tionprocessoftheoriginalcellandthetestcycleofnewproducts,
+andhelppromotethedevelopmentofthisﬁeld.Wehopethatthe
+datasetwebuildcanbeusedforreferencebyourpeersandhope
+tobecomeasparktoguideeveryonetoshareandexchangetheir
+ownaggregateddatatodeveloptogether.
+4.ExperimentalSection
+Data Collection and Formatting: Thisworkmanuallywentthroughev-
+erypaperretrievedfromtheWebofScienceusingsearchtermsrelatedto
+TOPCon solar cells with a cut-oﬀ data in the end of November 2022. In
+total, performance data from over 400 devices were collected in 131 pa-
+pers.Thisshouldincludemostdevicesthathavebeendeemedsigniﬁcant
+enoughtomeritadetaileddescriptioninthescientiﬁcliterature. [57,58] The
+dataextractionprotocolusedinclude17attributeswithmetadata,process
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(10of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 11 =====
+www.advancedsciencenews.com www.advmat.de
+Figure9. DecisiontreemodelsforTOPConsolarcellssearchingoptimalphotovoltaicparameters.Thethresholdsforeachsteparevisibleintheboxes,
+withdarkerﬁllcolorsrepresentingbettersearchresults.NumandMSEindicatethenumberofcellsinaclassandmeansquareerror,respectively.
+data, and performance data. Table1 lists the details of the extracted fea-
+tures,whicharedividedintocategoricalandnumericalvariables.Interms
+ofprocessparameters,thesefeaturesincludeCT,PN,IBC,DS,CSI T,CSIR,
+CSIO,C S IG,I P LM,I P LP,I P LT, DOPD, DOPT, DOPM, DOPA, AT, and HM.
+12ofthosearecategoricalvariablesand5arenumeric.Theseparameters
+werecriticaltocellperformanceandwerelistedinmostpapers.Otherim-
+portant parameters, such as electrodes and grids., were omitted here as
+they were rarely described in detail. The limited number of cells made it
+hard to meaningfully extract more detailed synthetic parameters for each
+ofthediﬀerentcategories,whereforethechoicewasmadetolimitthesyn-
+thesisdatatocategoricalparameters. [59] Intermsofperformancemetrics,
+collectedthestandard I–Vmetricswascollected,thatis,open-circuitvolt-
+age (VOC), short-circuit current density (JSC), ﬁll factor (FF), and device
+eﬃciency(Eﬀ).Detailedinformationontheinputfeaturesandthephoto-
+voltaicperformancearelistedin(Table S3,SupportingInformation).
+While there are some gaps in the data, data for the selected fea-
+tures are available for most devices. To ensure data usability, the
+data has been scrubbed, cleaned, and formatted for consistency. The
+data is available on GitHub (https://github.com/zhou4256/TOPCon.
+git), and readers are invited to contribute and expand the scope
+of the project. In the foreseeable future, it will be updated and
+optimized.
+Machine Learning Settings: In the data cleaning process, samples
+with missing I–V characteristics were deleted, which is the case for 3
+samples. The samples with eﬃciencies lower than 20% were ﬁltered
+out, which increases the reliability of the analysis (TableS4, Support-
+ingInformation).Missingnumericalindependentvariableswerereplaced
+with average values. As most cells have varying degrees of missing
+data, it was impractical to remove samples with missing data. Miss-
+ing categorical variables were instead grouped into a separate category.
+The numerical variables were normalized to zero mean and unit vari-
+ance, and the categorical variables were one-hot encoded.[60,61] Boolean
+categories were treated as simple category variables, that is, binary
+variables.
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(11of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 12 =====
+www.advancedsciencenews.com www.advmat.de
+Figure 10.Upgrading of original research processes with the assistance of ML. A depiction of the conventional research cycle and how ML modelling
+can accelerate it with the small data regime now available. As databases arise, grow, and become more accessible, the opportunities for building new,
+rapidMLmodelswillgrowcorrespondinglyinthefuture.
+The dataset was divided into a training and a test set, with the for-
+mer taking up 75%. Data analysis was based on Python 3.9 using Jupyter
+notebooksandscikit-learn.DiﬀerentMLalgorithmsweretested,including
+Lassoregression(Lasso),randomforest(RF),neuralnetworks(NN),and
+a stackingintegratedmethod (Stacking).More detailsaboutthosemeth-
+odsarefoundinNotes S2,SupportingInformation. [62,63] Hyperparameter
+tuningofthemodelswasperformedusingrootmeansquareerror(RMSE)
+asacriterionwithﬁvefoldcross-validationandgridsearch. [64] Themodels
+weresubsequentlyﬁttedwiththebestparametersandusedtopredictthe
+test set (see details in NotesS3, Supporting Information). The code for
+the analysis is available in the form of Jupiter notebooks on the project’s
+GitHubpage.
+SupportingInformation
+SupportingInformationisavailablefromtheWileyOnlineLibraryorfrom
+theauthor.
+Acknowledgements
+This work was supported by the National Natural Science Foundation of
+China(GrantNo.62074084andNo.62274098)andNaturalScienceFoun-
+dation of Tianjin (No. 22JCYBJC01300). T. Jesper Jacobsson acknowledge
+the Ministry of science and technology in China via the National Key Re-
+searchandDevelopmentProgramofChina(GrantNo.2021YFF0500501)
+and the Applied Basic Research Projects in Tianjin (Grant No. 22JCY-
+BJC01530).
+ConﬂictofInterest
+Theauthorsdeclarenoconﬂictofinterest.
+DataAvailabilityStatement
+Thedatathatsupporttheﬁndingsofthisstudyareavailablefromthecor-
+respondingauthoruponreasonablerequest.
+Keywords
+accelerateddesign,machinelearning,solarcells,TOPCon
+Received:September11,2023
+Revised:December21,2023
+Publishedonline:January9,2024
+[1] M.A.Green,Y.Hishikawa,W.Warta,E.D.Dunlop,D.H.Levi,J.Hohl-
+Ebinger,A.W.H.Ho-Baillie, Prog. Photovoltaics2017,25,668.
+[2] N. Majeed, M. Saladina, M. Krompiec, S. Greedy, C. Deibel, R. C. I.
+Mackenzie,Adv. Funct. Mater.2020,30,1907259.
+[3] M.A.Green,A.W.Blakers, Sol. Cells1983,8,3.
+[4] F.Feldmann,M.Bivour,C.Reichel,M.Hermle,S.W.Glunz, Sol. En-
+ergy Mater. Sol. Cells2014,120,270.
+[5] A. Richter, R. Müller, J. Benick, F. Feldmann, B. Steinhauser, C.
+Reichel,A.Fell,M.Bivour,M.Hermle,S.W.Glunz, Nat.Energy 2021,
+6,429.
+[6] C.Battaglia,A.Cuevas,S.DeWolf, EnergyEnviron.Sci. 2016,9,1552.
+[7] M.A.Fazal,S.Rubaiee, Sol. Energy2023,258,203.
+[8] J. Schmidt, R. Peibst, R. Brendel,Sol. Energy Mater. Sol. Cells2018,
+187,39.
+[9] JinKO Solar, https://www.jinkosolar.com/en/site/newsdetail/2058
+(accessed:November2023).
+[10] J. Zhou, Q. Huang, Y. Ding, G. Hou, Y. Zhao,Nano Energy2022, 92,
+106712.
+[11] M. Hermle, F. Feldmann, M. Bivour, J. C. Goldschmidt, S. W. Glunz,
+Appl. Phys. Rev.2020,7,021305.
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(12of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+===== PAGE 13 =====
+www.advancedsciencenews.com www.advmat.de
+[12] D. P. Pham, S. Lee, M. Q. Khokhar, S. Chowdhury, H. Park, Y. Kim,
+E.-C.Cho,J.Yi, Chem. Eng. J.2021,423,130239.
+[13] J.Zhou,X.Su,Q.Huang,Y.Zeng,D.Ma,W.Liu,B.Yan,J.Ye,J.Yang,
+X.Zhang,H.Jin,Y.Zhao,G.Hou, Nano Energy2022,98,107319.
+[14] S. W. Glunz, B. Steinhauser, J. I. Polzin, C. Luderer, B. Grubel, T.
+Niewelt, A. M. O. M. Okasha, M. Bories, H. Nagel, K. Krieg, F.
+Feldmann1, A. Richter, M. Bivour, M. Hermle,Prog. Photovoltaics
+2021,31,341.
+[15] Institut für Solarenergieforschung in Hameln (ISFH)
+https://isfh.de/en/forschung/photovoltaik/arbeitsgruppen/
+emergentezelltechnologien/(accessed:June2020).
+[16] C. Chen, A. Maqsood, T. J. Jacobsson,J. Alloys Compd.2023, 960,
+170824.
+[ 1 7 ] A .I r f a n ,M .H u s s i e n ,M .Y .M e h b o o b ,A .A h m a d ,M .R .S .A .J a n j u a ,
+Energy Technol.2022,10,2101096.
+[18] H.Park,A.Morisset,M.Kim,H.-S.Lee,A.Hessler-Wyser,F.-J.Haug,
+C.Ballif, Energy AI2023,14,100299.
+[19] L. Wang, Y. Tang, S. Zhang, F. Wang, J. Wang,Sol. Energy2022, 238,
+258.
+[20] D. K. Ghosh, S. Bose, G. Das, S. Acharyya, A. Nandi, S.
+Mukhopadhyay,A.Sengupta, Surf. Interfaces2022,30,101917.
+[21] H.Shanahan,N.Hoebelheinrich,A.Whyte, Patterns2021,2,100324.
+[22] A. Nieva De La Hidalga, J. Goodall, C. Anyika, B. Matthews, C. R. A.
+Catlow,Catal. Commun.2022,162,106384.
+[23] B.Kaﬂe,B.S.Goraya,S.Mack,F.Feldmann,S.Nold,J.Rentsch, Sol.
+Energy Mater. Sol. Cells2021,227,111100.
+[ 2 4 ] H .P a r k ,H .P a r k ,S .J .P a r k ,S .B a e ,H .K i m ,J .W .Y a n g ,J .Y .H y u n ,C .
+H.Lee,S.H.Shin,Y.Kang,H.-S.Lee,D.Kim, Sol. Energy Mater. Sol.
+Cells2019,189,21.
+[25] H.Park,S.Bae,S.J.Park,J.Y.Hyun,C.H.Lee,D.Choi,D.Kang,H.
+Han,Y.Kang,H.-S.Lee,D.Kim, RSC Adv.2019,9,23261.
+[26] H. Park, J. Kim, D. Choi, S.-W. Lee, D. Kang, H.-S. Lee, D. Kim, M.
+Kim,Y.Kang, Prog. Photovoltaics2023,31,461.
+[27] T. J. Jacobsson, A. Hultqvist, A. García-Fernández, A. Anand, A. Al-
+Ashouri, A. Hagfeldt, A. Crovetto, A. Abate, A. G. Ricciardulli, A.
+Vijayan, A. Kulkarni, A. Y. Anderson, B. P. Darwich, B. Yang, B. L.
+Coles,C.A.R.Perini,C.Rehermann,D.Ramirez,D.Fairen-Jimenez,
+D. Di Girolamo, D. Jia, E. Avila, E. J. Juarez-Perez, F. Baumann, F.
+Mathies,G.S.A.González,G.Boschloo,G.Nasti,G.Paramasivam,
+G.Martínez-Denegri,etal., Nat. Energy2022,7,107.
+[28] F. Haase, C. Hollemann, S. Schäfer, A. Merkle, M. Rienäcker, J.
+Krügener,R.Brendel,R.Peibst, Sol.EnergyMater.Sol.Cells 2018,186,
+184.
+[29] A. Richter, J. Benick, R. Müller, F. Feldmann, C. Reichel, M. Hermle,
+S.W.Glunz, Prog. Photovoltaics2018,26,579.
+[30] S. Mack, D. Herrmann, M. Lenes, M. Renes, A. Wolf,Sol. RRL2021,
+5,2100152.
+[31] K.-W.A.Chee,B.K.Ghosh,I.Saad,Y.Hong,Q.H.Xia,P.Gao,J.Ye,
+Z.J.Ding, Nano Energy2022,95,106899.
+[32] G.Yang,Y.Zhang,P.Procel,A.Weeber,O.Isabella,M.Zeman, Energy
+Procedia2017,124,392.
+[33] J.Schube,L.Tutsch,T.Fellmeth,F.Feldmann,M.Weil,A.Harter,J.-I.
+Polzin,M.Bivour,R.Keding,S.W.Glunz, Sol.EnergyMater.Sol.Cells
+2020,216,110711.
+[34] Y.Zhang,M.Kim,L.Wang,P.Verlinden,B.Hallam, Environ.Sci. 2021,
+14,5587.
+[35] M. A. Green, E. D. Dunlop, G. Siefer, M. Yoshita, N. Kopidakis, K.
+Bothe,X.Hao, Prog. Photovoltaics2023,31,3.
+[36] D.Yan,A.Cuevas,J.I.Michel,C.Zhang,Y.Wan,X.Zhang,J.Bullock,
+Joule2021,5,811.
+[37] D.Kucharavy,R.DeGuio, Procedia Eng2015,131,280.
+[38] Y.Sawada,Y.Takeuchi,Y.Dong, Appl.Math. Lett.2023,138,108514.
+[39] M.Shaheen,M.Shahbaz, Sci. Rep.2017,7,46108.
+[40] S. Chakraborty, A. Martin, Z. Guan, C. B. Begg, R. Shen,Nat. Com-
+mun.2021,12,46108.
+[41] A. D. Sendek, B. Ransom, E. D. Cubuk, L. A. Pellouchoud, J. Nanda,
+E.J.Reed, Adv. Energy Mater.2022,12,2200553.
+[42] J. Li, B. Pradhan, S. Gaur, J. Thomas,Adv. Energy Mater.2019, 9,
+1901891.
+[43] T.Shaﬁghfard,F.Bagherzadeh,R.A.Rizi,D.-Y.Yoo, JMaterResTech-
+nol2022,21,3777.
+[44] X.Li,Z.Hou,S.Gao,Y .Zeng,J.Ao,Z.Zhou,B.Da,W .Liu,Y .Sun,Y .
+Zhang,Sol. RRL2018,2,1800198.
+[45] E.K.Sahin,S.Demir, Eng. Appl. Artif. Intell.2023,119,105732.
+[46] C.Draxl,M.Scheﬄer, J. Phys. Mater.2019,2,036001.
+[47] D.-S. Cao, Y.-Z. Liang, Q.-S. Xu, L.-X. Zhang, Q.-N. Hu, H.-D. Li,J.
+Chemom.2011,25,201.
+[48] B. R. Farris, T. Niang-Trost, M. S. Branicky, K. C. Leonard,ACS Sus-
+tainable Chem. Eng.2022,10,10934.
+[49] M. Suvarna, P. Preikschas, J. Pérez-Ramírez,ACS Catal.2022, 12,
+15373.
+[50] N. Tomar,G. Rani,V.S.Dhaka,P. K.Surolia, Int. J. Energy Res.2022,
+46,11556.
+[51] L. Yan, H.-T. Zhang, J. Goncalves, Y. Xiao, M. Wang, Y. Guo, C. Sun,
+X.Tang,L.Jing,M.Zhang,X.Huang,Y.Xiao,H.Cao,Y.Chen,T.Ren,
+F. Wang, Y. Xiao, S. Huang, X. Tan, N. Huang, B. Jiao, C. Cheng, Y.
+Zhang,A.Luo,L.Mombaerts,J.Jin,Z.Cao,S.Li,H.Xu,Y.Yuan, Nat.
+Mach. Intell.2020,2,283.
+[52] D.L.Swaney,G.C.Mcalister,J.J.Coon, Nat. Methods2008,5,959.
+[53] Z. Fan, Q. Yang, Z. Xu, K. Sun, M. Yang, R. Yin, D. Zhao, J. Fan, H.
+Ma,Y.Shen,H.Xia, Sci. Rep.2022,12,14877.
+[54] G. Sarailidis, T. Wagener, F. Pianosi,Comput. Geosci. 2023, 170,
+105248.
+[55] E.Laber,L.Murtinho,F.Oliveira, PatternRecognit. 2023,137,109239.
+[56] J. Xu, H. Yu, R. Xiao, Q. Liu, S. Chen,J. Manuf. Process2023, 88,
+71.
+[57] S.Caíno-Lores,A.Lapin,J.Carretero,P.Kropf, FutureGener.Comput.
+Syst.2020,110,440.
+[58] S.Kanza,C.L.Bird,M.Niranjan,W.Mcneill,J.G.Frey, Patterns2021,
+2,100162.
+[59] Z. Zhang, H. Wang, T. J. Jacobsson, J. Luo,Nat. Commun.2022, 13,
+7639.
+[60] T.W.David,H.Anizelli,T.J.Jacobsson,C.Gray,W.Teahan,J.Kettle,
+Nano Energy2020,78,105342.
+[61] Ç.Odabasi,R.Yildirim, Nano Energy2019,56,770.
+[62] D. Rengasamy, J. M. Mase, A. Kumar, B. Rothwell, M. T. Torres, M.
+R. Alexander, D. A. Winkler, G. P. Figueredo,Neurocomputing 2022,
+511,163.
+[63] J. N. P. Lillington, T. L. Goût, M. T. Harrison, I. Farnan,J. Non-Cryst.
+Solids2020,546,120276.
+[64] M.S.Uddin,M.Z.Hossain,S.R.Fahim,S.K.Sarker,E.A.Bhuiyan,
+S.M.Muyeen,S.K.Das, Energy Rep.2022,8,10168.
+Adv. Mater.2024,36,2309351 ©2024Wiley-VCHGmbH2309351(13of13)
+ 15214095, 2024, 14, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202309351 by Calis-China University Of, Wiley Online Library on [12/12/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

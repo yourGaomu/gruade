@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>每日领取</title>
+<style>
+:root{--fg:#1d2433;--mut:#6b7385;--line:#e4e7ee;--bg:#f6f7fa;--card:#fff;--acc:#0d9488;--bad:#c9372c;--astra:#7c3aed}
+:root.dark{--fg:#e6e9ef;--mut:#9aa3b5;--line:#2a3140;--bg:#11151c;--card:#181d26;--acc:#2dd4bf;--bad:#ff6b5e;--astra:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 6px}.mut{color:var(--mut);font-size:13px;margin:0}
+.big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin:10px 0}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin-top:8px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+.bar{height:10px;background:var(--line);border-radius:5px;margin-top:6px;overflow:hidden}.bar div{height:100%;width:0;transition:width .3s}
+.msg{margin-top:10px;font-size:14px;min-height:1.4em}.bad{color:var(--bad)}
+.tg{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#229ed9,#2563eb);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.tg b{font-size:16px;display:block}.tg span{font-size:13px;opacity:.9}.tg i{margin-left:auto;font-style:normal;background:#fff;color:#2563eb;font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.stack{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--line);margin:14px 0 4px}
+.stack i{display:block;height:100%;transition:width .4s}
+.c-d{background:var(--acc)}.c-a{background:repeating-linear-gradient(45deg,var(--acc) 0 5px,transparent 5px 10px);opacity:.55}
+.c-p{background:var(--gold)}.c-r{background:repeating-linear-gradient(45deg,var(--gold) 0 5px,transparent 5px 10px);opacity:.6}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.lg div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut)}
+.lg b{display:block;font-size:17px;color:var(--fg);font-variant-numeric:tabular-nums}
+.lg s{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;text-decoration:none}
+:root{--gold:#d97706}:root.dark{--gold:#fbbf24}
+</style></head><body><main>
+<a class="tg" href="https://t.me/openminds_one" target="_blank" rel="noopener"><div><b>📢 加入 TG 频道 @openminds_one</b><span>维护、扩容、额度调整第一时间通知</span></div><i>加入</i></a>
+<div class="card">
+  <h2>每日免费额度</h2>
+  <p class="mut">今日额度 <b id="target">—</b><span id="delta"></span>，领取后余额补满到这个数。北京时间 0 点刷新。</p>
+  <div class="big" id="avail">—</div>
+  <p class="mut" id="bal"></p>
+  <div id="grow" style="display:none;margin:12px 0 4px">
+    <div class="mut" id="growtxt"></div>
+    <div style="height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden"><div id="growbar" style="height:100%;width:0;background:var(--acc)"></div></div>
+  </div>
+  <button id="b1" disabled onclick="go('daily',this)">领取</button>
+  <div class="msg" id="m1"></div>
+</div>
+<div class="card" id="usecard" style="display:none">
+  <h2>今日用量</h2>
+  <div class="row"><span>今日已用</span><span class="mut" id="u1t"></span></div>
+  <div class="bar"><div id="u1" style="background:var(--acc)"></div></div>
+  <div class="row" style="margin-top:14px"><span>Astra 余额（gpt-6-astra）</span><span class="mut" id="u2t"></span></div>
+  <div class="bar"><div id="u2" style="background:var(--astra)"></div></div>
+  <p class="mut" style="margin-top:12px"><b>Astra 余额怎么来</b><br>
+  · <span id="aper"></span><br>
+  · <span id="abase"></span><br>
+  · 用 Astra 从余额里扣；没用完的<b>一直累计，不清零</b>。<br>
+  <span class="mut" id="atot"></span></p>
+</div>
+<div class="card" id="giftcard">
+  <h2>🎁 每日福利码</h2>
+  <p class="mut">福利码只在 TG 频道 <a href="https://t.me/openminds_one" target="_blank" rel="noopener">@openminds_one</a> 开抢（每天北京时间 16:00、20:00，准点），点开抢帖下面的「🎁 抢福利」，机器人私聊发码。拿到码后在左侧「兑换」页兑换，每场每个账号兑换 1 个。</p>
+</div>
+<div class="card" id="refcard" style="display:none">
+  <h2>邀请奖励</h2>
+  <p class="mut" id="refoffer"></p>
+  <div id="refclaim" style="display:none">
+  <div class="big" id="ref">—</div>
+  <button id="b2" onclick="go('rewards',this)">领取邀请奖励</button>
+  </div>
+  <div class="msg" id="m2"></div>
+</div>
+<p class="mut" style="text-align:center">余额在所有分组通用，用完第二天再来领。</p>
+<p class="mut" id="rule" style="font-size:13px;line-height:1.7"></p>
+<p class="mut" style="text-align:center">速度限制见网站公告。</p>
+<p class="mut" style="text-align:center">站长邮箱：<a href="/cdn-cgi/l/email-protection#9ffefbf2f6f1dff0effaf1f2f6f1fbecb1f0f1fa"><span class="__cf_email__" data-cfemail="caabaea7a3a48aa5baafa4a7a3a4aeb9e4a5a4af">[email&#160;protected]</span></a></p>
+</main>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const q=new URLSearchParams(location.search);
+if(q.get('theme')==='dark'||(!q.get('theme')&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');
+let tok=q.get('token');
+if(tok){try{sessionStorage.setItem('gy_tok',tok)}catch(e){}history.replaceState(null,'',location.pathname)}
+else{try{tok=sessionStorage.getItem('gy_tok')||localStorage.getItem('auth_token')}catch(e){}}
+const $=id=>document.getElementById(id);
+async function api(m,p){const r=await fetch('api/'+p,{method:m,headers:{'Authorization':'Bearer '+(tok||'')}});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(r.status===401?'登录已过期，请刷新页面或重新登录':(j.error||('出错了 '+r.status)));return j}
+function grow(s){
+  const g=$('grow'),t=$('growtxt'),bar=$('growbar');g.style.display='none';
+  if(s.rule)$('rule').innerHTML='<b>额度升级规则（确定规则，达标就升）</b><br>'+s.rule+'<br>'+(s.rpm_rule||'');
+  if(!s.cap_usd)return;
+  if(s.linked&&!s.linked.is_main){g.style.display='';bar.style.width='0%';t.innerHTML='系统识别到一人多号，这个账号不会提额（可提额的账号是 <b>#'+s.linked.main+'</b>）；现有额度不变，照常每天领取。';return}
+  if(s.target_usd>=s.cap_usd-0.005){g.style.display='';t.innerHTML='已是最高每日额度 <b>$'+s.cap_usd+'</b>'+(s.rpm_now?'，每分钟 '+s.rpm_now+' 次':'');bar.style.width='100%';return}
+  if(s.raise_at==null||!s.next_usd)return;
+  const used=+s.used_today||0,need=+s.need_days,done=+s.days_done||0,pct=Math.round(s.use_ratio*100);
+  const up='<b>$'+s.next_usd+'</b>'+(s.next_rpm&&s.next_rpm>s.rpm_now?'（每分钟 '+s.rpm_now+' → '+s.next_rpm+' 次）':'');
+  g.style.display='';bar.style.width=Math.min(100,used/s.raise_at*100)+'%';
+  let m;
+  if(used>=s.raise_at)m='✓ 今天已达标（已连续 '+(done+1)+' 天）。'+(done+1>=need?'明天每日额度升到 '+up:'再连续达标 '+(need-done-1)+' 天，升到 '+up);
+  else m='今天还差 <b>$'+f2(s.raise_at-used)+'</b> 达标（用到 $'+f2(s.raise_at)+'，即当天额度的 '+pct+'%）。已连续达标 '+done+' 天，'+
+         (done+1>=need?'今天达标，明天升到 '+up:'连续 '+need+' 天达标升到 '+up);
+  if(s.frozen&&used<s.raise_at)m='限量期间升级进度暂停保留：已连续达标 '+done+' 天，不会清零，限量解除后接着算；期间达标的天照样计入。';
+  t.innerHTML=m+'<br><span style="font-size:12px">今天已用 $'+f2(used)+' · 每日额度最高 $'+s.cap_usd+'</span>';
+}
+async function load(){
+  let s;try{s=await api('GET','status')}catch(e){$('m1').innerHTML='<span class="bad">'+e.message+'</span>';return}
+  $('target').textContent='$'+s.target_usd;
+  const up=s.prev_amount!=null&&s.target_usd>s.prev_amount+0.005;
+  $('delta').innerHTML=up?'（比昨天 <b style="color:var(--acc)">+$'+(s.target_usd-s.prev_amount).toFixed(2)+'</b> ↑）':'';
+  grow(s);  // Owner 12-10: the raise rule and the cap are public
+  // Owner 12-08: show what the balance is made of, as a picture: one bar in spending order
+  // (daily first, then permanent), striped parts are not in the balance yet (claimable).
+  const bal=Math.max(0,+s.balance),perm=Math.min(bal,Math.max(0,+s.bonus_left||0)),daily=Math.max(0,bal-perm),rw=s.rewards||{};
+  const canClaim=s.enabled&&!s.claimed_today&&s.available>=0.01,av=canClaim?+s.available:0,pend=rw.count?+rw.usd:0;
+  const parts=[['c-d',daily,'每日额度剩余','不累积，每天补满'],['c-a',av,'今天可领','点下面「领取」'],
+               ['c-p',perm,'永久额度','邀请奖励·福利码，不过期'],['c-r',pend,'邀请奖励待领','领后算永久额度']];
+  const tot=parts.reduce((x,p)=>x+p[1],0)||1;
+  $('bal').innerHTML='<div class="stack">'+parts.filter(p=>p[1]>=0.01).map(p=>'<i class="'+p[0]+'" style="width:'+(p[1]/tot*100)+'%" title="'+p[2]+' $'+f2(p[1])+'"></i>').join('')+'</div>'+
+    '<div class="mut" style="font-size:12px">先用左边的每日额度，用完才用右边的永久额度 →</div>'+
+    '<div class="lg">'+parts.filter((p,i)=>i==0||i==2||p[1]>=0.01).map(p=>'<div><s class="'+p[0]+'"></s>'+p[2]+'<b>$'+f2(p[1])+'</b>'+p[3]+'</div>').join('')+'</div>';
+  usage(s);
+  if(!s.enabled){$('avail').textContent='暂停中';$('b1').disabled=true}
+  else if(s.claimed_today){  // Owner 12-12: "今天已领 $124.73" read as a smaller daily amount; the day tops up to the target
+    const c=+s.claimed_amount,left=Math.max(0,+s.target_usd-c);
+    $('avail').innerHTML='今日额度已补满 $'+fm(s.target_usd)+(left>=0.01?'<div class="mut" style="font-size:13px;font-weight:400;margin-top:4px">昨天剩 $'+f2(left)+'，今天补了 $'+f2(c)+'（每天补满到 $'+fm(s.target_usd)+'，不累积）</div>':'');
+    $('b1').disabled=true;$('b1').textContent='明天再来'}
+  else if(s.available<0.01){$('avail').textContent='余额已满';$('b1').disabled=true;$('b1').textContent='用掉一些再来领'}
+  else{$('avail').textContent='可领 $'+(+s.available).toFixed(2);$('b1').disabled=false;$('b1').textContent='领取'}
+  const r=s.rewards||{},iv=s.invite||{};$('refcard').style.display=(r.count||iv.enabled)?'':'none';
+  $('refoffer').textContent=iv.enabled?'在左侧「邀请返利」复制你的邀请链接，新朋友用这个链接注册、7 天内用过本站，你每邀请 1 位得 $'+(+iv.usd)+' 余额，在这里领取。邀请奖励单独算，不占每日领取的额度。':'';
+  $('refclaim').style.display=r.count?'':'none';if(r.count)$('ref').textContent='可领 $'+(+r.usd).toFixed(2)+'（'+r.count+' 位）';
+}
+const f2=x=>(+x).toFixed(2),fm=x=>String(+(+x).toFixed(2));
+function usage(s){const a=s.astra;if(!a||!a.enabled||s.used_today==null){$('usecard').style.display='none';return}
+  $('usecard').style.display='';const tot=(+s.used_today)+Math.max(0,+s.balance);
+  $('u1t').textContent='$'+f2(s.used_today)+'，剩余 $'+f2(Math.max(0,+s.balance))+'（含永久额度）';  // 12-09: was '/ $tot', read as a $397 daily quota$('u1').style.width=(tot>0?Math.min(100,s.used_today/tot*100):0)+'%';
+  const av=(+a.left)+(+a.today_used);
+  $('u2t').innerHTML=a.left<0.01?'<span class="bad">已用完</span>，今天已用 $'+f2(a.today_used):'可用 $'+f2(a.left)+'，今天已用 $'+f2(a.today_used);
+  $('u2').style.width=(av>0?Math.max(0,Math.min(100,a.left/av*100)):0)+'%';
+  $('aper').textContent=a.ratio>0?'每用 $'+fm(1/a.ratio)+' 的 gpt-6.1-sol，自动加 $1（实时到账，不用领取）':'';
+  $('abase').textContent=a.base_usd>0?'每天用过本站，再送 $'+fm(a.base_usd):'';
+  $('atot').textContent='从 '+a.since+' 起累计获得 $'+f2(a.earned)+'，已用 $'+f2(a.used)+'。'}
+async function go(kind,btn){btn.disabled=true;const m=kind==='daily'?$('m1'):$('m2');m.textContent='领取中…';
+  try{const r=await api('POST',kind);m.textContent='已到账 $'+(+r.amount).toFixed(2)+'，可以在「兑换记录」里看到'}catch(e){m.innerHTML='<span class="bad">'+e.message+'</span>';btn.disabled=false}
+  load()}
+load();
+</script></body></html>

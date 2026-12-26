@@ -1,0 +1,64 @@
+[1] M. A. Green, Y. Hishikawa, W. Warta, E. D. Dunlop, D. H. Levi, J. Hohl-Ebinger, A. W. H. Ho-Baillie, Prog. Photovoltaics 2017, 25, 668.
+[2] N. Majeed, M. Saladina, M. Krompiec, S. Greedy, C. Deibel, R. C. I. Mackenzie, Adv. Funct. Mater. 2020, 30, 1907259.
+[3] M. A. Green, A. W. Blakers, Sol. Cells 1983, 8, 3.
+[4] F. Feldmann, M. Bivour, C. Reichel, M. Hermle, S. W. Glunz, Sol. Energy Mater. Sol. Cells 2014, 120, 270.
+[5] A. Richter, R. Müller, J. Benick, F. Feldmann, B. Steinhauser, C. Reichel, A. Fell, M. Bivour, M. Hermle, S. W. Glunz, Nat. Energy 2021, 6, 429.
+[6] C. Battaglia, A. Cuevas, S. De Wolf, Energy Environ. Sci. 2016, 9, 1552.
+[7] M. A. Fazal, S. Rubaiee, Sol. Energy 2023, 258, 203.
+[8] J. Schmidt, R. Peibst, R. Brendel, Sol. Energy Mater. Sol. Cells 2018, 187, 39.
+[9] JinKO Solar, https://www.jinkosolar.com/en/site/newsdetail/2058 (accessed: November 2023).
+[10] J. Zhou, Q. Huang, Y. Ding, G. Hou, Y. Zhao, Nano Energy 2022, 92, 106712.
+[11] M. Hermle, F. Feldmann, M. Bivour, J. C. Goldschmidt, S. W. Glunz, Appl. Phys. Rev. 2020, 7, 021305.
+[12] D. P. Pham, S. Lee, M. Q. Khokhar, S. Chowdhury, H. Park, Y. Kim, E.-C. Cho, J. Yi, Chem. Eng. J. 2021, 423, 130239.
+[13] J. Zhou, X. Su, Q. Huang, Y. Zeng, D. Ma, W. Liu, B. Yan, J. Ye, J. Yang, X. Zhang, H. Jin, Y. Zhao, G. Hou, Nano Energy 2022, 98, 107319.
+[14] S. W. Glunz, B. Steinhauser, J. I. Polzin, C. Luderer, B. Grubel, T. Niewelt, A. M. O. M. Okasha, M. Bories, H. Nagel, K. Krieg, F. Feldmann, A. Richter, M. Bivour, M. Hermle, Prog. Photovoltaics 2021, 31, 341.
+[15] Institut für Solarenergieforschung in Hameln (ISFH), https://isfh.de/en/forschung/photovoltaik/arbeitsgruppen/emergentezelltechnologien/ (accessed: June 2020).
+[16] C. Chen, A. Maqsood, T. J. Jacobsson, J. Alloys Compd. 2023, 960, 170824.
+[17] A. Irfan, M. Hussien, M. Y. Mehboob, A. Ahmad, M. R. S. A. Janjua, Energy Technol. 2022, 10, 2101096.
+[18] H. Park, A. Morisset, M. Kim, H.-S. Lee, A. Hessler-Wyser, F.-J. Haug, C. Ballif, Energy AI 2023, 14, 100299.
+[19] L. Wang, Y. Tang, S. Zhang, F. Wang, J. Wang, Sol. Energy 2022, 238, 258.
+[20] D. K. Ghosh, S. Bose, G. Das, S. Acharyya, A. Nandi, S. Mukhopadhyay, A. Sengupta, Surf. Interfaces 2022, 30, 101917.
+[21] H. Shanahan, N. Hoebelheinrich, A. Whyte, Patterns 2021, 2, 100324.
+[22] A. Nieva De La Hidalga, J. Goodall, C. Anyika, B. Matthews, C. R. A. Catlow, Catal. Commun. 2022, 162, 106384.
+[23] B. Kafle, B. S. Goraya, S. Mack, F. Feldmann, S. Nold, J. Rentsch, Sol. Energy Mater. Sol. Cells 2021, 227, 111100.
+[24] H. Park, H. Park, S. J. Park, S. Bae, H. Kim, J. W. Yang, J. Y. Hyun, C. H. Lee, S. H. Shin, Y. Kang, H.-S. Lee, D. Kim, Sol. Energy Mater. Sol. Cells 2019, 189, 21.
+[25] H. Park, S. Bae, S. J. Park, J. Y. Hyun, C. H. Lee, D. Choi, D. Kang, H. Han, Y. Kang, H.-S. Lee, D. Kim, RSC Adv. 2019, 9, 23261.
+[26] H. Park, J. Kim, D. Choi, S.-W. Lee, D. Kang, H.-S. Lee, D. Kim, M. Kim, Y. Kang, Prog. Photovoltaics 2023, 31, 461.
+[27] T. J. Jacobsson, A. Hultqvist, A. García-Fernández, A. Anand, A. Al-Ashouri, A. Hagfeldt, A. Crovetto, A. Abate, A. G. Ricciardulli, A. Vijayan, A. Kulkarni, A. Y. Anderson, B. P. Darwich, B. Yang, B. L. Coles, C. A. R. Perini, C. Rehermann, D. Ramirez, D. Fairen-Jimenez, D. Di Girolamo, D. Jia, E. Avila, E. J. Juarez-Perez, F. Baumann, F. Mathies, G. S. A. González, G. Boschloo, G. Nasti, G. Paramasivam, G. Martínez-Denegri, et al., Nat. Energy 2022, 7, 107.
+[28] F. Haase, C. Hollemann, S. Schäfer, A. Merkle, M. Rienäcker, J. Krügener, R. Brendel, R. Peibst, Sol. Energy Mater. Sol. Cells 2018, 186, 184.
+[29] A. Richter, J. Benick, R. Müller, F. Feldmann, C. Reichel, M. Hermle, S. W. Glunz, Prog. Photovoltaics 2018, 26, 579.
+[30] S. Mack, D. Herrmann, M. Lenes, M. Renes, A. Wolf, Sol. RRL 2021, 5, 2100152.
+[31] K.-W. A. Chee, B. K. Ghosh, I. Saad, Y. Hong, Q. H. Xia, P. Gao, J. Ye, Z. J. Ding, Nano Energy 2022, 95, 106899.
+[32] G. Yang, Y. Zhang, P. Procel, A. Weeber, O. Isabella, M. Zeman, Energy Procedia 2017, 124, 392.
+[33] J. Schube, L. Tutsch, T. Fellmeth, F. Feldmann, M. Weil, A. Harter, J.-I. Polzin, M. Bivour, R. Keding, S. W. Glunz, Sol. Energy Mater. Sol. Cells 2020, 216, 110711.
+[34] Y. Zhang, M. Kim, L. Wang, P. Verlinden, B. Hallam, Energy Environ. Sci. 2021, 14, 5587.
+[35] M. A. Green, E. D. Dunlop, G. Siefer, M. Yoshita, N. Kopidakis, K. Bothe, X. Hao, Prog. Photovoltaics 2023, 31, 3.
+[36] D. Yan, A. Cuevas, J. I. Michel, C. Zhang, Y. Wan, X. Zhang, J. Bullock, Joule 2021, 5, 811.
+[37] D. Kucharavy, R. DeGuio, Procedia Eng. 2015, 131, 280.
+[38] Y. Sawada, Y. Takeuchi, Y. Dong, Appl. Math. Lett. 2023, 138, 108514.
+[39] M. Shaheen, M. Shahbaz, Sci. Rep. 2017, 7, 46108.
+[40] S. Chakraborty, A. Martin, Z. Guan, C. B. Begg, R. Shen, Nat. Commun. 2021, 12, 46108.
+[41] A. D. Sendek, B. Ransom, E. D. Cubuk, L. A. Pellouchoud, J. Nanda, E. J. Reed, Adv. Energy Mater. 2022, 12, 2200553.
+[42] J. Li, B. Pradhan, S. Gaur, J. Thomas, Adv. Energy Mater. 2019, 9, 1901891.
+[43] T. Shafighfard, F. Bagherzadeh, R. A. Rizi, D.-Y. Yoo, J. Mater. Res. Technol. 2022, 21, 3777.
+[44] X. Li, Z. Hou, S. Gao, Y. Zeng, J. Ao, Z. Zhou, B. Da, W. Liu, Y. Sun, Y. Zhang, Sol. RRL 2018, 2, 1800198.
+[45] E. K. Sahin, S. Demir, Eng. Appl. Artif. Intell. 2023, 119, 105732.
+[46] C. Draxl, M. Scheffler, J. Phys. Mater. 2019, 2, 036001.
+[47] D.-S. Cao, Y.-Z. Liang, Q.-S. Xu, L.-X. Zhang, Q.-N. Hu, H.-D. Li, J. Chemom. 2011, 25, 201.
+[48] B. R. Farris, T. Niang-Trost, M. S. Branicky, K. C. Leonard, ACS Sustainable Chem. Eng. 2022, 10, 10934.
+[49] M. Suvarna, P. Preikschas, J. Pérez-Ramírez, ACS Catal. 2022, 12, 15373.
+[50] N. Tomar, G. Rani, V. S. Dhaka, P. K. Surolia, Int. J. Energy Res. 2022, 46, 11556.
+[51] L. Yan, H.-T. Zhang, J. Goncalves, Y. Xiao, M. Wang, Y. Guo, C. Sun, X. Tang, L. Jing, M. Zhang, X. Huang, Y. Xiao, H. Cao, Y. Chen, T. Ren, F. Wang, Y. Xiao, S. Huang, X. Tan, N. Huang, B. Jiao, C. Cheng, Y. Zhang, A. Luo, L. Mombaerts, J. Jin, Z. Cao, S. Li, H. Xu, Y. Yuan, Nat. Mach. Intell. 2020, 2, 283.
+[52] D. L. Swaney, G. C. McAlister, J. J. Coon, Nat. Methods 2008, 5, 959.
+[53] Z. Fan, Q. Yang, Z. Xu, K. Sun, M. Yang, R. Yin, D. Zhao, J. Fan, H. Ma, Y. Shen, H. Xia, Sci. Rep. 2022, 12, 14877.
+[54] G. Sarailidis, T. Wagener, F. Pianosi, Comput. Geosci. 2023, 170, 105248.
+[55] E. Laber, L. Murtinho, F. Oliveira, Pattern Recognit. 2023, 137, 109239.
+[56] J. Xu, H. Yu, R. Xiao, Q. Liu, S. Chen, J. Manuf. Process. 2023, 88, 71.
+[57] S. Caíno-Lores, A. Lapin, J. Carretero, P. Kropf, Future Gener. Comput. Syst. 2020, 110, 440.
+[58] S. Kanza, C. L. Bird, M. Niranjan, W. McNeill, J. G. Frey, Patterns 2021, 2, 100162.
+[59] Z. Zhang, H. Wang, T. J. Jacobsson, J. Luo, Nat. Commun. 2022, 13, 7639.
+[60] T. W. David, H. Anizelli, T. J. Jacobsson, C. Gray, W. Teahan, J. Kettle, Nano Energy 2020, 78, 105342.
+[61] Ç. Odabasi, R. Yildirim, Nano Energy 2019, 56, 770.
+[62] D. Rengasamy, J. M. Mase, A. Kumar, B. Rothwell, M. T. Torres, M. R. Alexander, D. A. Winkler, G. P. Figueredo, Neurocomputing 2022, 511, 163.
+[63] J. N. P. Lillington, T. L. Goût, M. T. Harrison, I. Farnan, J. Non-Cryst. Solids 2020, 546, 120276.
+[64] M. S. Uddin, M. Z. Hossain, S. R. Fahim, S. K. Sarker, E. A. Bhuiyan, S. M. Muyeen, S. K. Das, Energy Rep. 2022, 8, 10168.

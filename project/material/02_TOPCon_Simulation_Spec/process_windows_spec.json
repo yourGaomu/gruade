@@ -1,0 +1,59 @@
+{
+  "spec_version": "1.0",
+  "purpose": "机理约束多速率仿真流与 IPSO 反向寻优物理边界定义（仅用于系统链路联调与边界约束，不用于评估预测/检测模型精度）",
+  "sources": [
+    {
+      "citation": "吴晓钟. n型TOPCon太阳电池选择性发射极量产技术研究[D]. 南昌大学, 2025.",
+      "key_process": "SE 选择性发射极激光掺杂与细栅印刷",
+      "parameters": {
+        "se_laser_power_W": {
+          "label": "SE 激光掺杂功率",
+          "unit": "W",
+          "min": 55.0,
+          "max": 65.0,
+          "nominal": 60.0
+        },
+        "lightly_doped_sheet_resistance_ohm_sq": {
+          "label": "轻掺区方阻",
+          "unit": "Ω/sq",
+          "nominal": 140.0
+        },
+        "fine_finger_count": {
+          "label": "细栅数量",
+          "unit": "根",
+          "nominal": 184
+        }
+      },
+      "reported_metrics": {
+        "mass_production_efficiency_pct": 26.12,
+        "yield_pct": ">98.2",
+        "incremental_cost_cny_per_10k_pcs": 35.41
+      }
+    },
+    {
+      "citation": "王皓正, 林文杰, 彭梦云, 等. 隧穿层和后退火温度对PECVD法制备的TOPCon钝化性能影响的研究[J]. 太阳能学报, 2025, 46(11): 193-199.",
+      "key_process": "PECVD 隧穿氧化与高温后退火",
+      "parameters": {
+        "pecvd_tunnel_oxide_time_s": {
+          "label": "PECVD 隧穿层氧化时间",
+          "unit": "s",
+          "nominal": 105.0,
+          "note": "原文较优钝化窗口约 105 s"
+        },
+        "post_annealing_temp_C": {
+          "label": "后退火温度",
+          "unit": "°C",
+          "min": 915.0,
+          "max": 930.0,
+          "nominal": 922.5
+        }
+      }
+    }
+  ],
+  "simulation_protocols": {
+    "mqtt_library": "paho-mqtt",
+    "opcua_library": "asyncua",
+    "unified_index_keys": ["batch_id", "process_stage", "timestamp_iso"]
+  },
+  "data_validation_principle": "模型评估解耦、系统链路耦合：算法精度仅使用公开真实数据集（Zhou 2024 405组器件集与公开 PV EL 图像集）评估；本约束仿真流仅用于 MQTT/OPC UA 采集、三库混合存储、IPSO 边界约束与 Web 平台联调。"
+}
